@@ -336,7 +336,9 @@
     }
 
     async function refreshMasterItems() {
-        const { data: items } = await _supabase.from('Comparison_data').select('*').order('id', { ascending: true });
+        // Item Master page mein jo drag-drop se sort_order set kiya hai,
+        // usi sequence mein items yahan bhi dikhein (id se nahi)
+        const { data: items } = await _supabase.from('Comparison_data').select('*').order('sort_order', { ascending: true, nullsFirst: false });
         masterItems = items || [];
         if(selectedIDs.length > 0) renderTable();
     }
@@ -356,6 +358,12 @@
             return;
         }
 
+        // Naya item bhi sabse upar (1st) dikhe - Item Master jaisa hi behaviour
+        const minOrder = masterItems.length > 0
+            ? Math.min(...masterItems.map(i => (i.sort_order ?? 0)))
+            : 1000;
+        const newSortOrder = minOrder - 1000;
+
         const newItem = {
             item_name: name,
             unit: unit,
@@ -363,7 +371,8 @@
             estimate_rate: estRate,
             actual_cost_rate: actRate,
             department_name: pricingDept,
-            diff_pct: diffPct
+            diff_pct: diffPct,
+            sort_order: newSortOrder
         };
 
         // Supabase Insert

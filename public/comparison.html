@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tender Multi-Comparison | On-Process</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -15,12 +15,12 @@
             --primary-hover: #4338ca;
             --border: #cbd5e1;
             --qty-bg: #eff6ff;
-            --header-h: 70px;
-            --footer-h: 50px;
+            --header-h: 56px;
+            --footer-h: 42px;
         }
 
         body { 
-            font-family: 'Inter', sans-serif; 
+            font-family: 'Baloo Bhai 2', sans-serif; 
             background: var(--bg); 
             margin: 0; 
             padding: 0; 
@@ -33,10 +33,10 @@
         /* --- 1. FIXED TOP BAR --- */
         .top-bar { 
             background: white; 
-            padding: 10px 15px; 
+            padding: 6px 12px; 
             display: flex; 
             align-items: center; 
-            gap: 15px; 
+            gap: 10px; 
             border-bottom: 1px solid var(--border);
             box-shadow: 0 1px 3px rgba(0,0,0,0.05);
             position: fixed;
@@ -47,12 +47,12 @@
             box-sizing: border-box;
             z-index: 100;
         }
-        .status-tag { background: #fee2e2; color: #b91c1c; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 5px; }
+        .status-tag { background: #fee2e2; color: #b91c1c; font-size: 9.5px; font-weight: 800; padding: 4px 10px; border-radius: 5px; }
         
         .chip-container { display: flex; gap: 8px; overflow-x: auto; flex: 1; padding: 5px 0; }
         .chip {
-            padding: 5px 12px; background: #f8fafc; border: 1px solid var(--border);
-            border-radius: 20px; cursor: pointer; font-size: 12px; font-weight: 600; white-space: nowrap; transition: 0.2s;
+            padding: 3px 10px; background: #f8fafc; border: 1px solid var(--border);
+            border-radius: 20px; cursor: pointer; font-size: 10px; font-weight: 600; white-space: nowrap; transition: 0.2s;
         }
         
         .chip.selected { background: #e2e8f0; border-color: #94a3b8; color: #475569; }
@@ -77,9 +77,12 @@
             flex: 1;
         }
         
-        table { border-collapse: collapse; width: 100%; font-size: 13px; }
+        table { border-collapse: collapse; width: 100%; font-size: 11px; }
         
-        th, td { border: 1px solid var(--border); padding: 5px 8px; text-align: left; }
+        th, td { border: 1px solid var(--border); padding: 3px 6px; text-align: left; }
+
+        /* Sr. No. column */
+        .sno-col { width: 34px; text-align: center; color: #64748b; font-weight: 600; }
         
         /* [FREEZE] - Left Column (Item Description) */
         .sticky-col { 
@@ -88,7 +91,7 @@
             background: #fff !important; 
             z-index: 5; 
             font-weight: 600; 
-            min-width: 240px; 
+            min-width: 210px; 
             border-right: 2px solid var(--border); 
         }
         
@@ -110,13 +113,13 @@
         }
         
         .tender-header { background: #f1f5f9 !important; text-align: center; color: #1e293b; font-weight: 700; }
-        .sub-header { background: #f8fafc; font-size: 11px; text-align: center; font-weight: 700; color: #64748b; }
+        .sub-header { background: #f8fafc; font-size: 10px; text-align: center; font-weight: 700; color: #64748b; }
 
-        .qty-cell { background-color: var(--qty-bg) !important; width: 70px; text-align: center; }
+        .qty-cell { background-color: var(--qty-bg) !important; width: 60px; text-align: center; padding: 2px 4px; }
         .qty-input {
             width: 100%; border: 1.5px solid #3b82f6; border-radius: 4px; 
-            text-align: center; font-weight: 700; color: #1e40af; padding: 3px 0;
-            background: white; outline: none; font-size: 12px;
+            text-align: center; font-weight: 700; color: #1e40af; padding: 2px 0;
+            background: white; outline: none; font-size: 10px;
         }
         .num { text-align: right; font-family: 'Monaco', monospace; }
 
@@ -149,10 +152,10 @@
         .modal-content { background: white; padding: 30px; border-radius: 15px; width: 450px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
         
         .modal-field { margin-bottom: 15px; }
-        .modal-field label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 5px; }
+        .modal-field label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 5px; }
         .modal-field input, .modal-field select { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; box-sizing: border-box; }
 
-        .btn-add { background: #10b981; color: white; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 12px; }
+        .btn-add { background: #10b981; color: white; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 11px; }
         
         /* --- 3. FIXED SAVE BAR --- */
         .footer-bar {
@@ -178,7 +181,7 @@
             border-radius: 5px; 
             cursor: pointer; 
             font-weight: 600;
-            font-size: 13px;
+            font-size: 12px;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -189,7 +192,7 @@
         
         .select-dropdown {
             padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px;
-            font-size: 12px; font-weight: 600; color: #475569; background: white; outline: none; cursor: pointer;
+            font-size: 11px; font-weight: 600; color: #475569; background: white; outline: none; cursor: pointer;
         }
          .back-btn {
     background: white;
@@ -197,7 +200,7 @@
     border: 1px solid #e2e8f0; /* Subtle light border */
     padding: 8px 16px;
     border-radius: 8px; /* Rounded corners */
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 550;
     cursor: pointer;
     display: flex;
@@ -214,7 +217,7 @@
 }
 
 .back-btn i {
-    font-size: 16px;
+    font-size: 15px;
     color: #64748b; /* Icon color slightly lighter */
 }
     </style>
@@ -225,11 +228,11 @@
       <button class="back-btn" onclick="window.location.href='dashboard.html'">
             <i class="fa-solid fa-arrow-left"></i> Dashboard
         </button>
-    <span style="font-weight: 700; font-size: 12px; color: #475569;">SELECT TENDERS:</span>
+    <span style="font-weight: 700; font-size: 11px; color: #475569;">SELECT TENDERS:</span>
     <div id="idSelector" class="chip-container"></div>
     
     <div style="display: flex; align-items: center; gap: 8px;">
-        <span style="font-weight: 700; font-size: 12px; color: #475569;">PRICING TYPE:</span>
+        <span style="font-weight: 700; font-size: 11px; color: #475569;">PRICING TYPE:</span>
         <select id="pricingDept" class="select-dropdown">
             <option value="">Select Pricing Type</option>
             <option value="WW - Maintenance">WW - Maintenance</option>
@@ -246,7 +249,7 @@
     <table id="mainTable">
         <thead id="tableHead"></thead>
         <tbody id="tableBody">
-            <tr><td colspan="10" style="text-align:center; padding:80px; color: #94a3b8; font-size: 16px;">Select Tender IDs to start calculation</td></tr>
+            <tr><td colspan="10" style="text-align:center; padding:80px; color: #94a3b8; font-size: 15px;">Select Tender IDs to start calculation</td></tr>
         </tbody>
     </table>
 </div>
@@ -257,7 +260,7 @@
 
 <div id="itemModal" class="modal">
     <div class="modal-content">
-        <h2 style="margin-top: 0; margin-bottom: 20px; font-size: 18px;">Add New Master Item</h2>
+        <h2 style="margin-top: 0; margin-bottom: 20px; font-size: 17px;">Add New Master Item</h2>
         
         <div class="modal-field">
             <label>Item Description (item_name)</label>
@@ -297,15 +300,22 @@
         </div>
     </div>
 </div>
-<script src="./supabse.js"></script>
+<script src="./js/supabse.js"></script>
 <script>
 
+
+    // Indian number format helper (e.g. 1960417 -> 19,60,417)
+    function formatINR(num) {
+        num = Number(num) || 0;
+        return num.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    }
 
     let selectedIDs = [];
     let activeCategory = null; 
     let masterItems = [];
     let tenderDataMap = {};
     let tenderTotals = {}; 
+    let tenderWorkTypeMap = {}; // tender_id -> work_type (isi se niche item list filter hogi)
 
     // --- INITIALIZATION ---
     async function init() {
@@ -378,9 +388,29 @@
             if (!activeCategory) activeCategory = id;
             const { data } = await _supabase.from('tender_item_quantities').select('*').eq('tender_id', id);
             tenderDataMap[id] = data || [];
+
+            // Tender ka work_type fetch karo (isi se niche item list filter hogi)
+            if (!(id in tenderWorkTypeMap)) {
+                await fetchTenderWorkType(id);
+            }
         }
         refreshChipsUI();
         renderTable();
+    }
+
+    // Tender ID se uska work_type dhundo (pehle tenders table, warna work_on_hand table)
+    async function fetchTenderWorkType(id) {
+        try {
+            let { data, error } = await _supabase.from('tenders').select('work_type').eq('tender_id', id).single();
+            if (error || !data || !data.work_type) {
+                const { data: workData } = await _supabase.from('work_on_hand').select('work_type').eq('t_id', id).single();
+                data = workData;
+            }
+            tenderWorkTypeMap[id] = (data && data.work_type) ? data.work_type : null;
+        } catch (err) {
+            console.error("Work type fetch error for tender", id, err);
+            tenderWorkTypeMap[id] = null;
+        }
     }
 
     function refreshChipsUI() {
@@ -453,7 +483,7 @@
             return;
         }
 
-        let h1 = `<tr><th rowspan="2" class="sticky-col">Item Description</th><th rowspan="2">Unit</th><th rowspan="2">Est Rate</th><th rowspan="2">Act Rate</th><th rowspan="2">Diff %</th>`;
+        let h1 = `<tr><th rowspan="2" class="sno-col">#</th><th rowspan="2" class="sticky-col">Item Description</th><th rowspan="2">Unit</th><th rowspan="2">Est Rate</th><th rowspan="2">Act Rate</th><th rowspan="2">Diff %</th>`;
         let h2 = `<tr>`;
       // renderTable ke andar is section ko update karein
 selectedIDs.forEach(id => {
@@ -462,7 +492,7 @@ selectedIDs.forEach(id => {
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 5px;">
                 <span>Tender: ${id}</span>
                 <i class="fa fa-eye-slash" 
-                   style="cursor: pointer; color: #94a3b8; font-size: 14px;" 
+                   style="cursor: pointer; color: #94a3b8; font-size: 13px;" 
                    onclick="hideTender('${id}')" 
                    title="Hide from table"></i>
             </div>
@@ -475,16 +505,34 @@ selectedIDs.forEach(id => {
         let rows = '';
         tenderTotals = {}; 
 
-        masterItems.forEach(item => {
+        // Sirf selected tender(s) ke work_type wale items hi niche dikhao
+        const allowedWorkTypes = [...new Set(
+            selectedIDs.map(id => tenderWorkTypeMap[id]).filter(wt => wt)
+        )];
+
+        const itemsToShow = allowedWorkTypes.length > 0
+            ? masterItems.filter(item => allowedWorkTypes.includes(item.work_type))
+            : masterItems; // agar kisi tender ka work_type nahi mila to fallback me sab dikhao
+
+        if (itemsToShow.length === 0) {
+            document.getElementById('tableBody').innerHTML =
+                `<tr><td colspan="${6 + (selectedIDs.length * 3)}" style="text-align:center; padding:40px; color:#94a3b8;">
+                    Is work type (${allowedWorkTypes.join(', ')}) ka koi item master list me nahi mila.
+                </td></tr>`;
+            return;
+        }
+
+        itemsToShow.forEach((item, idx) => {
             const estRate = item.estimate_rate || 0;
             const actRate = item.actual_cost_rate || 0;
             let diffPct = estRate > 0 ? ((estRate - actRate) / estRate) * 100 : 0;
 
             rows += `<tr>
+                <td class="sno-col">${idx + 1}</td>
                 <td class="sticky-col">${item.item_name}</td>
                 <td style="text-align:center">${item.unit || '-'}</td>
-                <td class="num">${estRate.toLocaleString()}</td>
-                <td class="num">${actRate.toLocaleString()}</td>
+                <td class="num">${formatINR(estRate)}</td>
+                <td class="num">${formatINR(actRate)}</td>
                 <td class="num" style="color: ${diffPct < 0 ? '#ef4444' : '#10b981'}; font-weight: bold;">${diffPct.toFixed(2)}%</td>`;
 
             selectedIDs.forEach(id => {
@@ -496,17 +544,17 @@ selectedIDs.forEach(id => {
                 tenderTotals[id].est += rowEst; 
                 tenderTotals[id].act += rowAct;
 
-                rows += `<td class="num">${rowEst.toLocaleString()}</td>
+                rows += `<td class="num">${formatINR(rowEst)}</td>
                         <td class="qty-cell">
                             <input type="number" value="${qty}" class="qty-input" onchange="updateLocalQty('${id}', ${item.id}, this.value)">
                         </td>
-                        <td class="num">${rowAct.toLocaleString()}</td>`;
+                        <td class="num">${formatINR(rowAct)}</td>`;
             });
             rows += `</tr>`;
         });
 
-        let footerTotals = `<tr class="sticky-footer-row-1"><td class="sticky-col" style="text-align:right;">GRAND TOTALS</td><td colspan="4"></td>`;
-        let footerAnalysis = `<tr class="sticky-footer-row-2"><td class="sticky-col" style="text-align:right;">MARGIN ANALYSIS</td><td colspan="4"></td>`;
+        let footerTotals = `<tr class="sticky-footer-row-1"><td></td><td class="sticky-col" style="text-align:right;">GRAND TOTALS</td><td colspan="4"></td>`;
+        let footerAnalysis = `<tr class="sticky-footer-row-2"><td></td><td class="sticky-col" style="text-align:right;">MARGIN ANALYSIS</td><td colspan="4"></td>`;
 
         selectedIDs.forEach(id => {
             const gEst = tenderTotals[id].est;
@@ -515,9 +563,9 @@ selectedIDs.forEach(id => {
             const middleAmt = gAct + (gAct * (inputMargin / 100));
             const varPct = gEst > 0 ? ((middleAmt - gEst) / gEst) * 100 : 0;
 
-            footerTotals += `<td class="num">${Math.round(gEst).toLocaleString()}</td><td></td><td class="num">${Math.round(gAct).toLocaleString()}</td>`;
+            footerTotals += `<td class="num">${formatINR(Math.round(gEst))}</td><td></td><td class="num">${formatINR(Math.round(gAct))}</td>`;
             footerAnalysis += `
-                <td class="num" id="target-${id}" style="color:#4f46e5; font-weight:bold;">${Math.round(middleAmt).toLocaleString()}</td>
+                <td class="num" id="target-${id}" style="color:#4f46e5; font-weight:bold;">${formatINR(Math.round(middleAmt))}</td>
                 <td class="qty-cell">
                     <div style="display:flex; align-items:center; justify-content:center; gap:2px;">
                         <input type="number" id="m-in-${id}" value="${inputMargin}" style="width:40px; border:1px solid #4f46e5; text-align:center;" onchange="recalcTarget('${id}', ${gEst})">
@@ -574,7 +622,7 @@ function refreshChipsUI() {
         const middleAmt = actual + (actual * (m / 100));
         const varPct = est > 0 ? ((middleAmt - est) / est) * 100 : 0;
 
-        document.getElementById(`target-${id}`).innerText = Math.round(middleAmt).toLocaleString();
+        document.getElementById(`target-${id}`).innerText = formatINR(Math.round(middleAmt));
         const varSpan = document.getElementById(`var-${id}`);
         if (varSpan) {
             varSpan.innerText = varPct.toFixed(2) + "%";

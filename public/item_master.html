@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Master Item | Edit & Hover Fix</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
         :root { --bg: #f1f5f9; --border: #cbd5e1; --header-h: 70px; }
-        body { font-family: 'Inter', sans-serif; background: var(--bg); margin: 0; padding: 0; }
+        body { font-family: 'Baloo Bhai 2', sans-serif; background: var(--bg); margin: 0; padding: 0; }
       .top-bar { 
     background: white; 
     padding: 0 20px; 
@@ -30,24 +30,24 @@
     gap: 25px; /* Dashboard aur filters ke beech proper gap */
 }
         .table-container { background: white; border: 1px solid var(--border); border-radius: 8px; margin: 20px; margin-top: calc(var(--header-h) + 20px); overflow: auto; }
-        table { border-collapse: collapse; width: 100%; font-size: 13px; }
+        table { border-collapse: collapse; width: 100%; font-size: 12px; }
         th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
         thead th { background: #f8fafc; font-weight: 700; color: #475569; position: sticky; top: 0; }
         .num { text-align: right; font-family: 'Monaco', monospace; }
         .btn-add { background: #3b82f6; color: white; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; }
-        .btn-action { border: none; background: none; cursor: pointer; font-size: 15px; margin: 0 5px; }
+        .btn-action { border: none; background: none; cursor: pointer; font-size: 14px; margin: 0 5px; }
         .inline-input { width: 100%; border: 1px solid #3b82f6; padding: 5px; border-radius: 4px; box-sizing: border-box; }
         .select-dropdown { padding: 8px; border-radius: 5px; border: 1px solid var(--border); font-weight: 600; background: #fff; min-width: 150px; }
         .tooltip-cell { cursor: help; border-bottom: 1px dashed #cbd5e1; }
         /* Container styling */
-.custom-dropdown-container { width: 250px; font-family: 'Inter', sans-serif; }
+.custom-dropdown-container { width: 250px; font-family: 'Baloo Bhai 2', sans-serif; }
 
 .dropdown-wrapper { position: relative; cursor: pointer; }
 
 /* Selected box */
 .dropdown-selected {
     background: white; border: 1px solid #cbd5e1; padding: 8px 12px;
-    border-radius: 6px; font-size: 13px; display: flex; justify-content: space-between; align-items: center;
+    border-radius: 6px; font-size: 12px; display: flex; justify-content: space-between; align-items: center;
 }
 
 /* List box */
@@ -62,7 +62,7 @@
 /* Har row ki styling */
 .dropdown-item {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 8px 12px; border-bottom: 1px solid #f1f5f9; font-size: 13px; color: #475569;
+    padding: 8px 12px; border-bottom: 1px solid #f1f5f9; font-size: 12px; color: #475569;
 }
 
 .dropdown-item:hover { background: #f0f9ff; }
@@ -75,7 +75,7 @@
 /* Footer (Add New) */
 .dropdown-footer {
     padding: 10px 12px; border-top: 1px solid #e2e8f0; color: #3b82f6;
-    font-size: 13px; font-weight: 600; text-align: left;
+    font-size: 12px; font-weight: 600; text-align: left;
 }
 .dropdown-footer:hover { background: #f8fafc; }
 
@@ -86,7 +86,7 @@
     border: 1px solid #e2e8f0; /* Subtle light border */
     padding: 8px 16px;
     border-radius: 8px; /* Rounded corners */
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 550;
     cursor: pointer;
     display: flex;
@@ -103,8 +103,32 @@
 }
 
 .back-btn i {
-    font-size: 16px;
+    font-size: 15px;
     color: #64748b; /* Icon color slightly lighter */
+}
+
+/* --- Drag & Drop styling --- */
+.drag-handle {
+    cursor: grab;
+    color: #94a3b8;
+    margin-right: 6px;
+    font-size: 12px;
+}
+.drag-handle:active { cursor: grabbing; }
+.sno-cell {
+    text-align: center;
+    color: #64748b;
+    font-weight: 600;
+    white-space: nowrap;
+}
+tr.dragging {
+    opacity: 0.4;
+}
+tr.drag-over-top {
+    box-shadow: inset 0 2px 0 0 #3b82f6;
+}
+tr.drag-over-bottom {
+    box-shadow: inset 0 -2px 0 0 #3b82f6;
 }
     </style>
 </head>
@@ -118,7 +142,7 @@
 
         <div style="display: flex; flex-direction: row; align-items: center; gap: 10px;">
             <div class="custom-dropdown-container" style="display: flex; align-items: center; gap: 10px;">
-                <span style="font-weight: 700; color: #475569; font-size: 12px; white-space: nowrap;">PRICING:</span>
+                <span style="font-weight: 700; color: #475569; font-size: 11px; white-space: nowrap;">PRICING:</span>
                 
                 <div class="dropdown-wrapper" style="min-width: 200px;">
                     <div class="dropdown-selected" onclick="toggleDropdown()" id="selectedPricing">
@@ -138,7 +162,7 @@
         <input type="hidden" id="pricingDept" value="ALL">
 
         <div>
-            <span style="font-weight: 700; color: #475569; font-size: 12px;">WORK TYPE:</span>
+            <span style="font-weight: 700; color: #475569; font-size: 11px;">WORK TYPE:</span>
             <select id="workTypeFilter" class="select-dropdown" onchange="refreshMasterItems()">
                 <option value="ALL">Show All Work Types</option>
             </select>
@@ -155,6 +179,7 @@
     <table>
         <thead>
             <tr>
+                <th style="width: 60px; text-align: center;">#</th>
                 <th style="width: 25%;">Item Description</th>
                 <th>Unit</th>
                 <th>Work Type</th>
@@ -167,11 +192,12 @@
         <tbody id="tableBody"></tbody>
     </table>
 </div>
-<script src="./supabse.js"></script>
+<script src="./js/supabse.js"></script>
 <script>
    
     let allItems = [];
     let tempDescription = "";
+    let draggedId = null;
 
     async function fetchWorkTypes() {
         const { data, error } = await _supabase.from('work_type').select('work_name');
@@ -188,8 +214,8 @@
     async function refreshMasterItems() {
         const pricing = document.getElementById('pricingDept').value;
         const workType = document.getElementById('workTypeFilter').value;
-        let query = _supabase.from('Comparison_data').select('*').order('id', { ascending: false });
-        
+        let query = _supabase.from('Comparison_data').select('*').order('sort_order', { ascending: true, nullsFirst: false });
+
         if (pricing !== "ALL") query = query.eq('department_name', pricing);
         if (workType !== "ALL") query = query.eq('work_type', workType);
 
@@ -202,14 +228,18 @@
     function renderTable() {
         const tbody = document.getElementById('tableBody');
         tbody.innerHTML = '';
-        allItems.forEach(item => {
+        allItems.forEach((item, index) => {
             const tr = document.createElement('tr');
             tr.id = `row-${item.id}`;
+            tr.dataset.id = item.id;
             const est = parseFloat(item.estimate_rate) || 0;
             const act = parseFloat(item.actual_cost_rate) || 0;
             const diff = est > 0 ? ((est - act) / est * 100).toFixed(2) : 0;
 
             tr.innerHTML = `
+                <td class="sno-cell">
+                    <i class="fa-solid fa-grip-vertical drag-handle"></i>${index + 1}
+                </td>
                 <td>${item.item_name || '-'}</td>
                 <td>${item.unit || '-'}</td>
                 <td>${item.work_type || '-'}</td>
@@ -221,15 +251,94 @@
                     <button class="btn-action" style="color:#ef4444;" onclick="deleteItem(${item.id})"><i class="fa fa-trash"></i></button>
                 </td>
             `;
+            attachDragEvents(tr);
             tbody.appendChild(tr);
         });
     }
 
+    // --- Drag & Drop logic ---
+    function attachDragEvents(tr) {
+        // Sirf grip-handle par mousedown karne se hi row draggable banti hai,
+        // taaki edit/delete buttons ya text select karte waqt drag start na ho.
+        tr.addEventListener('mousedown', (e) => {
+            tr.draggable = !!e.target.closest('.drag-handle');
+        });
+
+        tr.addEventListener('dragstart', (e) => {
+            draggedId = tr.dataset.id;
+            tr.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        });
+
+        tr.addEventListener('dragend', () => {
+            tr.classList.remove('dragging');
+            tr.draggable = false;
+            document.querySelectorAll('.drag-over-top, .drag-over-bottom').forEach(el => {
+                el.classList.remove('drag-over-top', 'drag-over-bottom');
+            });
+        });
+
+        tr.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            if (tr.dataset.id === draggedId) return;
+            const rect = tr.getBoundingClientRect();
+            const isTopHalf = (e.clientY - rect.top) < rect.height / 2;
+            tr.classList.toggle('drag-over-top', isTopHalf);
+            tr.classList.toggle('drag-over-bottom', !isTopHalf);
+        });
+
+        tr.addEventListener('dragleave', () => {
+            tr.classList.remove('drag-over-top', 'drag-over-bottom');
+        });
+
+        tr.addEventListener('drop', async (e) => {
+            e.preventDefault();
+            const targetId = tr.dataset.id;
+            tr.classList.remove('drag-over-top', 'drag-over-bottom');
+            if (!draggedId || draggedId === targetId) return;
+
+            const rect = tr.getBoundingClientRect();
+            const dropBefore = (e.clientY - rect.top) < rect.height / 2;
+            await reorderItem(draggedId, targetId, dropBefore);
+            draggedId = null;
+        });
+    }
+
+    async function reorderItem(sourceId, targetId, dropBefore) {
+        const fromIndex = allItems.findIndex(i => String(i.id) === String(sourceId));
+        let toIndex = allItems.findIndex(i => String(i.id) === String(targetId));
+        if (fromIndex === -1 || toIndex === -1) return;
+
+        const [movedItem] = allItems.splice(fromIndex, 1);
+        // Index shift ho chuka hoga agar movedItem target se pehle tha
+        toIndex = allItems.findIndex(i => String(i.id) === String(targetId));
+        const insertAt = dropBefore ? toIndex : toIndex + 1;
+        allItems.splice(insertAt, 0, movedItem);
+
+        // Naya sort_order = neighbours ke beech ka average
+        const prevItem = allItems[insertAt - 1];
+        const nextItem = allItems[insertAt + 1];
+        const prevOrder = prevItem ? (prevItem.sort_order ?? 0) : (nextItem ? (nextItem.sort_order ?? 0) - 2000 : 1000);
+        const nextOrder = nextItem ? (nextItem.sort_order ?? prevOrder + 2000) : prevOrder + 2000;
+        let newOrder = (prevOrder + nextOrder) / 2;
+
+        movedItem.sort_order = newOrder;
+        renderTable(); // turant UI update
+
+        const { error } = await _supabase.from('Comparison_data').update({ sort_order: newOrder }).eq('id', movedItem.id);
+        if (error) {
+            alert("Reorder save error: " + error.message);
+            refreshMasterItems(); // fallback: DB se dobara sync kar lo
+        }
+    }
+
     function enableRowEdit(id) {
         const item = allItems.find(i => i.id === id);
+        const index = allItems.findIndex(i => i.id === id);
         const tr = document.getElementById(`row-${id}`);
         tr.style.background = "#fffbeb";
         tr.innerHTML = `
+            <td class="sno-cell">${index + 1}</td>
             <td><input type="text" class="inline-input" id="edit-name-${id}" value="${item.item_name || ''}"></td>
             <td><input type="text" class="inline-input" id="edit-unit-${id}" value="${item.unit || ''}"></td>
             <td>${item.work_type}</td>
@@ -268,9 +377,10 @@
         const tr = document.createElement('tr');
         tr.style.background = "#eff6ff";
         tr.innerHTML = `
+            <td class="sno-cell">-</td>
             <td><input type="text" placeholder="Item Name" class="inline-input" id="new-name"></td>
             <td><input type="text" placeholder="Unit" class="inline-input" id="new-unit"></td>
-            <td style="color:#64748b; font-size:11px;">Selected in Filter</td>
+            <td style="color:#64748b; font-size:10px;">Selected in Filter</td>
             <td><input type="number" placeholder="0" class="inline-input num" id="new-est"></td>
             <td><input type="number" placeholder="0" class="inline-input num" id="new-act" onblur="tempDescription = prompt('Enter Description for hover:')"></td>
             <td class="num">-</td>
@@ -347,20 +457,17 @@ window.onclick = function(e) {
     }
 }
 
-// Initial call
-fetchPricingTypes();
-
-// --- Init Update ---
-async function init() {
-    await fetchPricingTypes(); // Naya function call
-    await fetchWorkTypes();
-    await refreshMasterItems();
-}
-init();
-
     async function saveNewRow() {
         const pricing = document.getElementById('pricingDept').value;
         const workType = document.getElementById('workTypeFilter').value;
+
+        // Naya item hamesha sabse upar (1st) aaye - isliye current sabse
+        // chhoti sort_order value se bhi kam value do
+        const minOrder = allItems.length > 0
+            ? Math.min(...allItems.map(i => (i.sort_order ?? 0)))
+            : 1000;
+        const newSortOrder = minOrder - 1000;
+
         const data = {
             item_name: document.getElementById('new-name').value,
             unit: document.getElementById('new-unit').value,
@@ -368,7 +475,8 @@ init();
             department_name: pricing === "ALL" ? "General" : pricing,
             estimate_rate: parseFloat(document.getElementById('new-est').value) || 0,
             actual_cost_rate: parseFloat(document.getElementById('new-act').value) || 0,
-            description: tempDescription
+            description: tempDescription,
+            sort_order: newSortOrder
         };
         const { error } = await _supabase.from('Comparison_data').insert([data]);
         if (error) alert(error.message);
@@ -382,7 +490,9 @@ init();
         else refreshMasterItems();
     }
 
+    // --- Init ---
     async function init() {
+        await fetchPricingTypes();
         await fetchWorkTypes();
         await refreshMasterItems();
     }

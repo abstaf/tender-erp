@@ -6,7 +6,7 @@
     <title>Work On Hand | Premium Management</title>
     
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
 
     <style>
@@ -25,7 +25,7 @@
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Baloo Bhai 2', sans-serif;
             margin: 0; padding: 20px;
             background-color: var(--bg-body);
             color: var(--text-dark);
@@ -45,7 +45,7 @@
             left: 50%;
             bottom: 30px;
             transform: translateX(-50%);
-            font-size: 14px;
+            font-size: 13px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.2);
             display: flex;
             align-items: center;
@@ -74,10 +74,10 @@
         .summary-card div { 
             display: flex; justify-content: space-between; 
             padding: 6px 0; border-bottom: 1px solid #f1f5f9; 
-            font-size: 13px; color: var(--text-muted); font-weight: 500;
+            font-size: 12px; color: var(--text-muted); font-weight: 500;
         }
         .summary-card div:last-child { border: none; }
-        .summary-card b { font-size: 15px; color: var(--primary); }
+        .summary-card b { font-size: 14px; color: var(--primary); }
 
         #summaryGrid {
     display: flex;
@@ -95,18 +95,18 @@
     flex: 0 0 auto;
         }
         .stat-item label { font-size: 9px; color: var(--secondary); font-weight: 800; text-transform: uppercase; display: block; margin-bottom: 3px; }
-        .stat-item span { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+        .stat-item span { font-size: 12px; font-weight: 700; color: var(--text-dark); }
 
         .table-responsive { 
             background: var(--white); border-radius: 16px; 
             box-shadow: var(--shadow); border: 1px solid var(--border); 
         }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
         th { 
             background: #f8fafc; padding: 14px 12px; text-align: left; 
             font-weight: 700; color: var(--text-muted); 
             border-bottom: 2px solid var(--border);
-            text-transform: uppercase; letter-spacing: 0.5px; font-size: 10px;
+            text-transform: uppercase; letter-spacing: 0.5px; font-size: 9.5px;
         }
         td { padding: 12px; border-bottom: 1px solid #f1f5f9; vertical-align: top; overflow: hidden; }
 
@@ -114,14 +114,14 @@
             border: 1px solid var(--border); border-radius: 6px; 
             padding: 6px 10px; font-family: inherit; outline: none; 
             width: 100%; box-sizing: border-box; transition: 0.2s; 
-            background: #fff; font-size: 12px;
+            background: #fff; font-size: 11px;
         }
         input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
         .date-input { text-align: center; color: var(--primary); font-weight: 600; }
 
         .unique-name { 
             font-weight: 700; color: var(--primary); border: none; 
-            background: transparent; padding: 0; font-size: 14px;
+            background: transparent; padding: 0; font-size: 13px;
             cursor: pointer; text-align: left;
         }
         .unique-name:hover { text-decoration: underline; }
@@ -152,7 +152,7 @@
 
         .item-chip { 
             background: #f1f5f9; border: 1px solid var(--border); 
-            padding: 2px 8px; border-radius: 5px; font-size: 10px; 
+            padding: 2px 8px; border-radius: 5px; font-size: 9.5px; 
             display: inline-flex; align-items: center; gap: 4px; margin: 2px;
             font-weight: 600;
         }
@@ -163,7 +163,7 @@
         }
 
         .dynamic-info { 
-            font-size: 10px; color: var(--primary); font-weight: 700; 
+            font-size: 9.5px; color: var(--primary); font-weight: 700; 
             background: var(--primary-light); padding: 3px 8px; 
             border-radius: 5px; margin-top: 4px; display: inline-flex; 
             align-items: center; gap: 4px;
@@ -178,7 +178,7 @@
     border: 1px solid #c7d2fe;
     border-radius: 6px;
     padding: 4px 10px;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     cursor: pointer;
     display: flex;
@@ -210,7 +210,7 @@
 }
 
 .doc-name {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 600;
     text-align: center;
     color: #64748b;
@@ -225,7 +225,7 @@
 
 .doc-action-btn {
     cursor: pointer;
-    font-size: 18px;
+    font-size: 17px;
     color: #94a3b8;
 }
 
@@ -261,13 +261,14 @@
                     <th style="width: 140px;">Timeline</th>
                     <th style="width: 260px;">Major Items</th>
                     <th style="width: 80px; text-align: center;">Documents Handled</th> 
+                      <th style="width: 80px; text-align: center;">Actions</th> 
                      
                 </tr>
             </thead>
             <tbody id="workTable"></tbody>
         </table>
     </div>
-<script src="./supabse.js"></script>
+<script src="./js/supabse.js"></script>
     <script>
    
 
@@ -363,26 +364,46 @@ async function loadWork() {
                     <div class="hover-work">
                         <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
                             <strong>Full Work Details:</strong>
-                            <span class="material-icons-outlined" style="font-size:14px; cursor:pointer;" onclick="copyToClipboard('${fullWorkName.replace(/'/g, "\\'")}', this)">content_copy</span>
+                            <span class="material-icons-outlined" style="font-size:13px; cursor:pointer;" onclick="copyToClipboard('${fullWorkName.replace(/'/g, "\\'")}', this)">content_copy</span>
                         </div>
                         ${fullWorkName}
                     </div>
-                    <div style="font-size:10px; color:var(--text-muted); margin-top:4px;">🏗 ${row.work_type}</div>
+                    <div style="font-size:9.5px; color:var(--text-muted); margin-top:4px;">🏗 ${row.work_type}</div>
                     <div style="font-weight:700; color:var(--text-dark); margin-top:2px">₹ ${Number(row.final_amount).toLocaleString('en-IN')}</div>
                     <div class="dynamic-info" style="justify-content:center">Location no: ${tender?.work_location || 'N/A'}</div>
                 </div>
             </td>
             <td>
-                <input type="text" placeholder="Agreement No/Details" value="${work.agreement_details||""}" onchange="saveField('${eNo}','agreement_details',this.value)">
+                <input type="text"
+       placeholder="Agreement No/Details" 
+       value="${work.agreement_details || ''}"
+       onchange="saveField('${eNo}','agreement_details',this.value); if(this.value) this.style.border='none'; else this.style.border='1px solid #ccc';"
+       style="border: ${work.agreement_details ? 'none' : '1px solid #ccc'}; outline: none; width: 100%; transition: all 0.3s;"
+>
                 <div style="margin-top:6px">
                     <small style="color:var(--secondary); font-size:9px; font-weight:800; text-transform:uppercase; display:block; margin-bottom:2px;">Retention Money (RM)</small>
-                    <input type="number" placeholder="Enter RM Amount" value="${work.deposit_details||""}" onchange="saveField('${eNo}','deposit_details',this.value)">
-                </div>
+                   <input 
+                    type="text" 
+                    placeholder="Enter RM Amount" 
+                    value="${work.deposit_details ? Number(work.deposit_details).toLocaleString('en-IN', {minimumFractionDigits: 2}) + '/-' : ''}" 
+                    onfocus="this.type='number'; this.value='${work.deposit_details || ''}'"
+                    onblur="formatAndSaveAmount(this, '${eNo}', 'deposit_details')"
+                    style="border: ${work.deposit_details ? 'none' : '1px solid #ccc'}; outline: none; width: 100%;"
+                 >
+  </div>
             </td>
             <td>
                 <div style="display:flex; flex-direction:column; gap:4px">
-                    <input type="number" placeholder="BG Amount" value="${work.bg_etails||""}" onchange="saveField('${eNo}','bg_etails',this.value)">
-                    <input type="text" placeholder="BG Number" value="${work.bg_no||""}" onchange="saveField('${eNo}','bg_no',this.value)">
+                    <input 
+    type="text" 
+    placeholder="BG Amount" 
+    value="${work.bg_etails ? Number(work.bg_etails).toLocaleString('en-IN', {minimumFractionDigits: 2}) + '/-' : ''}" 
+    onfocus="this.type='number'; this.value='${work.bg_etails || ''}'"
+    onblur="formatAndSaveAmount(this, '${eNo}', 'bg_etails')"
+    style="border: ${work.bg_etails ? 'none' : '1px solid #ccc'}; outline: none; width: 100%;"
+    
+>
+                     <input type="text" placeholder="BG Number" value="${work.bg_no||""}" onchange="saveField('${eNo}','bg_no',this.value)">
                     <input type="text" placeholder="Expiry DD/MM/YYYY" class="date-input" value="${work.bg_date ? formatDate(work.bg_date) : ""}" oninput="formatDateInput(this)" onchange="saveDate('${eNo}',this.value,'bg')">
                 </div>
             </td>
@@ -390,7 +411,7 @@ async function loadWork() {
                 <div style="display:flex; flex-direction:column; gap:4px">
                     <input type="text" placeholder="Start DD/MM/YY" class="date-input" value="${work.work_start_date ? formatDate(work.work_start_date) : ""}" oninput="formatDateInput(this)" onchange="saveDate('${eNo}',this.value,'start')">
                     <input type="text" placeholder="End DD/MM/YY" class="date-input" value="${work.work_end_date ? formatDate(work.work_end_date) : ""}" oninput="formatDateInput(this)" onchange="saveDate('${eNo}',this.value,'end')">
-                    <div class="dynamic-info" style="justify-content:center"><span class="material-icons-outlined" style="font-size:11px">timer</span> Limit: ${tender?.time_limit || 'N/A'}</div>
+                    <div class="dynamic-info" style="justify-content:center"><span class="material-icons-outlined" style="font-size:10px">timer</span> Limit: ${tender?.time_limit || 'N/A'}</div>
                 </div>
             </td>
             <td>
@@ -402,14 +423,14 @@ async function loadWork() {
                     </select>
                     <input type="number" id="qty_${eNo}" placeholder="Qty" style="width:55px">
                     <select id="unit_${eNo}" style="width:70px">
-                        <option>BRASS</option><option>NOS</option><option>MTR</option><option>TON</option><option>CUMT</option>
+                        <option>BRASS</option><option>NOS</option><option>MTR</option><option>TON</option><option>CUMT</option><option>CMT</option>
                     </select>
                     <button class="add-btn" onclick="addItem('${eNo}')">+</button>
                 </div>
             </td>
             <td style="vertical-align: middle; text-align: center; border-left: 1px dashed var(--border);">
                 <button class="expand-btn" onclick="toggleDocs('${docRowId}')">
-                    <span class="material-icons-outlined" style="font-size:16px">folder_open</span>
+                    <span class="material-icons-outlined" style="font-size:15px">folder_open</span>
                     DOC HANDLE
                 </button>
             </td>
@@ -419,7 +440,7 @@ async function loadWork() {
             <td colspan="7" style="padding: 15px; background: #fcfcfd; border-bottom: 2px solid var(--primary-light);">
                 <div style="display: flex; justify-content: space-around; background: white; padding: 15px; border-radius: 12px; border: 1px solid var(--border); box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);">
                     <div>
-                        <label style="font-size:10px; font-weight:800; color:var(--secondary); display:block; margin-bottom:10px;">OFFICE DOCUMENTS (READ ONLY)</label>
+                        <label style="font-size:9.5px; font-weight:800; color:var(--secondary); display:block; margin-bottom:10px;">OFFICE DOCUMENTS (READ ONLY)</label>
                         <div class="modern-doc-stack">
                             ${renderOfficeDoc('NIT', getUrl(tender?.tender_nit), row.tender_id, 'tender_nit')}
                             ${renderOfficeDoc('Estimate', getUrl(tender?.estimate_document), row.tender_id, 'estimate_document')}
@@ -428,7 +449,7 @@ async function loadWork() {
                     </div>
                     <div style="width: 1px; background: var(--border);"></div>
                     <div>
-                        <label style="font-size:10px; font-weight:800; color:var(--secondary); display:block; margin-bottom:10px;">UPLOADED WORK DOCUMENTS (MAX 3 EACH)</label>
+                        <label style="font-size:9.5px; font-weight:800; color:var(--secondary); display:block; margin-bottom:10px;">UPLOADED WORK DOCUMENTS (MAX 3 EACH)</label>
                         <div class="modern-doc-stack">
                             ${renderUploadDoc(eNo, 'loa_document', work.loa_document, 'LOA')}
                             ${renderUploadDoc(eNo, 'tender_document', work.tender_document, 'Tender')}
@@ -651,7 +672,7 @@ function downloadFile(url, label) {
             container.innerHTML = (data || []).map(row => `
                 <span class="item-chip">
                     ${row.item_name}: ${row.quantity} 
-                    <span style="cursor:pointer; color:var(--danger); font-size:12px;" onclick="deleteItem(${row.id},'${eNo}')">×</span>
+                    <span style="cursor:pointer; color:var(--danger); font-size:11px;" onclick="deleteItem(${row.id},'${eNo}')">×</span>
                 </span>`).join(""); 
         }
 
@@ -674,17 +695,42 @@ function renderUploadDoc(eNo, field, value, label) {
 
     return `
     <div class="doc-item" style="border: 1px ${isUploaded ? 'solid #3b82f6' : 'dashed #cbd5e1'}; padding: 8px; border-radius: 8px; width: 110px; background: ${isUploaded ? '#eff6ff' : 'transparent'};">
-        <span style="font-size: 10px; font-weight: 700; color: #64748b; display:block; text-align:center;">${label}</span>
+        <span style="font-size: 9.5px; font-weight: 700; color: #64748b; display:block; text-align:center;">${label}</span>
         <div style="display:flex; gap:4px; justify-content:center; margin-top:5px;">
             ${isUploaded ? 
                 files.map(file => `
-                    <span class="material-icons-outlined" style="cursor:pointer; font-size:18px; color:#3b82f6" onclick="window.open('${getUrl(file)}', '_blank')">description</span>
+                    <span class="material-icons-outlined" style="cursor:pointer; font-size:17px; color:#3b82f6" onclick="window.open('${getUrl(file)}', '_blank')">description</span>
                 `).join('') 
-                : `<span class="material-icons-outlined" style="cursor:pointer; font-size:20px; color:#94a3b8" onclick="triggerUpload('${eNo}', '${field}')">cloud_upload</span>`
+                : `<span class="material-icons-outlined" style="cursor:pointer; font-size:19px; color:#94a3b8" onclick="triggerUpload('${eNo}', '${field}')">cloud_upload</span>`
             }
-            ${isUploaded ? `<label style="cursor:pointer;"><input type="file" hidden onchange="uploadMultipleFiles(event, '${eNo}', '${field}')"><span class="material-icons-outlined" style="font-size:18px; color:#10b981">add</span></label>` : ''}
+            ${isUploaded ? `<label style="cursor:pointer;"><input type="file" hidden onchange="uploadMultipleFiles(event, '${eNo}', '${field}')"><span class="material-icons-outlined" style="font-size:17px; color:#10b981">add</span></label>` : ''}
         </div>
     </div>`;
+}
+function formatAndSaveAmount(input, eNo, fieldName) {
+    const rawValue = input.value;
+    
+    // 1. Data Save karein (Original Number format mein)
+    saveField(eNo, fieldName, rawValue);
+
+    // 2. UI Update aur Border Logic
+    if (rawValue && !isNaN(rawValue)) {
+        const formatted = Number(rawValue).toLocaleString('en-IN', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }) + "/-";
+        
+        input.type = 'text'; 
+        input.value = formatted;
+        
+        // Jab data ho toh border hat jaye (Simple Text Look)
+        input.style.border = 'none';
+        input.style.background = 'transparent';
+    } else {
+        // Jab field empty ho toh border wapas dikhe
+        input.type = 'number';
+        input.style.border = '1px solid #ccc';
+    }
 }
 // For Office Documents (Read Only - NIT, Estimate)
 function renderStaticDoc(label, url, id, field) {
@@ -726,8 +772,8 @@ function renderOfficeDoc(label, fileName, tenderId, colName) {
                 <div class="doc-icon-btn filled-doc" title="View ${label}" 
                      style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; cursor: pointer; padding: 5px; border-radius: 8px;">
                     <a href="${fileUrl}" target="_blank" style="color:inherit; display:flex; align-items:center; text-decoration:none; gap:5px;">
-                        <span class="material-icons-outlined" style="font-size:18px">visibility</span>
-                        <span style="font-size:10px; font-weight:700;">${label}</span>
+                        <span class="material-icons-outlined" style="font-size:17px">visibility</span>
+                        <span style="font-size:9.5px; font-weight:700;">${label}</span>
                     </a>
                 </div>
             </div>`;
@@ -739,8 +785,8 @@ function renderOfficeDoc(label, fileName, tenderId, colName) {
                      style="border: 1px dashed var(--primary); color: var(--primary); padding: 5px; border-radius: 8px; cursor: pointer;">
                     <label style="margin:0; cursor:pointer; display:flex; align-items:center; gap:5px;">
                         <input type="file" hidden onchange="uploadToTendersTable(event, '${tenderId}', '${colName}')">
-                        <span class="material-icons-outlined" style="font-size:18px">add_a_photo</span>
-                        <span style="font-size:10px; font-weight:700;">${label}</span>
+                        <span class="material-icons-outlined" style="font-size:17px">add_a_photo</span>
+                        <span style="font-size:9.5px; font-weight:700;">${label}</span>
                     </label>
                 </div>
             </div>`;
@@ -754,7 +800,7 @@ function renderStaticDoc(name, url, tenderId, columnInTenderTable) {
             <div class="doc-entry">
                 <div class="doc-icon-btn filled-doc" title="${name}">
                     <a href="${url}" target="_blank" style="color:inherit; display:flex;">
-                        <span class="material-icons-outlined" style="font-size:18px">picture_as_pdf</span>
+                        <span class="material-icons-outlined" style="font-size:17px">picture_as_pdf</span>
                     </a>
                 </div>
             </div>`;
@@ -765,7 +811,7 @@ function renderStaticDoc(name, url, tenderId, columnInTenderTable) {
                 <div class="doc-icon-btn" title="Upload Missing ${name}" style="border: 1px dashed var(--primary); color: var(--primary);">
                     <label style="margin:0; cursor:pointer; display:flex;">
                         <input type="file" hidden onchange="uploadToTendersTable(event, '${tenderId}', '${columnInTenderTable}')">
-                        <span class="material-icons-outlined" style="font-size:18px">add_a_photo</span>
+                        <span class="material-icons-outlined" style="font-size:17px">add_a_photo</span>
                     </label>
                 </div>
             </div>`;
@@ -888,25 +934,25 @@ async function generateHeaderItemTotals() {
         gridHTML += `
             <div class="stat-item special-card" style="border-left: 4px solid var(--primary); background: #f8f9ff; display: flex; flex-direction: column; justify-content: space-between; min-width: 220px;">
                 <div style="display: flex; flex-direction: column; gap: 2px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 10px; color: #666;">
+                    <div style="display: flex; justify-content: space-between; font-size: 9.5px; color: #666;">
                         <span>65MM BLOCK (${rubberBlocksDetails["65MM"].unit})</span>
                         <b>${rubberBlocksDetails["65MM"].qty.toFixed(2)}</b>
                     </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 10px; color: #666;">
+                    <div style="display: flex; justify-content: space-between; font-size: 9.5px; color: #666;">
                         <span>80MM BLOCK (${rubberBlocksDetails["80MM"].unit})</span>
                         <b>${rubberBlocksDetails["80MM"].qty.toFixed(2)}</b>
                     </div>
                 </div>
                 <div style="border-top: 1px dashed #ccc; margin-top: 8px; padding-top: 4px; display: flex; justify-content: space-between; align-items: baseline;">
-                    <label style="font-weight: bold; font-size: 11px; margin: 0;">TOTAL =</label>
-                    <span style="color: var(--primary); font-size: 16px; font-weight: 800;">${rubberBlocksDetails.total.toFixed(2)}</span>
+                    <label style="font-weight: bold; font-size: 10px; margin: 0;">TOTAL =</label>
+                    <span style="color: var(--primary); font-size: 15px; font-weight: 800;">${rubberBlocksDetails.total.toFixed(2)}</span>
                 </div>
             </div>`;
     }
 
     gridHTML += Object.entries(grouped).map(([name, val]) => `
         <div class="stat-item" style="display: flex; flex-direction: column; justify-content: space-between;">
-            <label style="font-size: 11px;">${name}</label>
+            <label style="font-size: 10px;">${name}</label>
             <span style="font-weight: bold;">${val.toFixed(2)}</span>
         </div>`).join(""); 
 

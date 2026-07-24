@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Aniraj Builders - Official EMD Letter</title>
-    <link href="https://fonts.googleapis.com/css2?family=Mukta+Vaani:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
-        body { background-color: #f0f0f0; font-family: 'Mukta Vaani', sans-serif; margin: 0; padding: 0; }
+        body { background-color: #f0f0f0; font-family: 'Baloo Bhai 2', sans-serif; margin: 0; padding: 0; }
         
         .page {
             width: 210mm;
@@ -32,18 +32,18 @@
             overflow: hidden;
         }
 
-        .date-line { text-align: right; margin-top: 5px; font-weight: bold; font-size: 15px; }
+        .date-line { text-align: right; margin-top: 5px; font-weight: bold; font-size: 14px; }
         .date-line input { border: none; border-bottom: 1px dotted #000; width: 120px; text-align: center; font-family: inherit; outline: none; }
 
-        .address { margin: 10px 0; line-height: 1.3; font-size: 15px;  }
-        .subject { text-align: center; font-weight: 700; margin: 15px 0; font-size: 17px; }
+        .address { margin: 10px 0; line-height: 1.3; font-size: 14px;  }
+        .subject { text-align: center; font-weight: 700; margin: 15px 0; font-size: 16px; }
 
         /* Paragraph: Fixed above table */
  .letter-body { 
     margin-top: 20px;
     margin-bottom: 1.5px; 
     line-height: 1.8; /* Lines ke beech ka gap */
-    font-size: 16px; 
+    font-size: 15px; 
     text-align: justify; /* Text dono taraf se barabar dikhega */
     text-indent: 50px; /* Paragraph ki pehli line thodi aage se shuru hogi */
     white-space: normal; /* Extra spaces ko handle karega */
@@ -52,23 +52,23 @@
       
         table { width: 100%; border-collapse: collapse; table-layout: fixed; }
         table, th, td { border: 1px solid black; }
-        th { background-color: #f8f8f8; padding: 4px; font-size: 12px; font-weight: 700; }
-        td { padding: 4px; vertical-align: top; font-weight: 500; font-size: 12px; }
+        th { background-color: #f8f8f8; padding: 4px; font-size: 11px; font-weight: 700; }
+        td { padding: 4px; vertical-align: top; font-weight: 500; font-size: 11px; }
         
         .inp-field { 
-            width: 100%; border: none; font-size: 12px; outline: none; 
-            background: transparent; font-family: 'Mukta Vaani', sans-serif;
+            width: 100%; border: none; font-size: 11px; outline: none; 
+            background: transparent; font-family: 'Baloo Bhai 2', sans-serif;
             resize: none; display: block; overflow: hidden;
         }
 
      
-        .closing-text { font-weight: 400; font-size: 15px; margin-bottom: 5px; }
+        .closing-text { font-weight: 400; font-size: 14px; margin-bottom: 5px; }
        .sign-box {
     position: absolute;
     right: 50px;   /* right gap */
     bottom: 80px;  /* niche position */
     text-align: right;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -77,14 +77,34 @@
         .btn { padding: 10px 15px; border: none; border-radius: 4px; color: white; cursor: pointer; font-weight: bold; }
         .btn-add { background: #007bff; }
         .btn-print { background: #28a745; }
-        .del-btn { color: red; border: none; background: none; cursor: pointer; font-size: 12px; }
+        .del-btn { color: red; border: none; background: none; cursor: pointer; font-size: 11px; }
 
-        @media print {
-            body { background: none; }
-            .page { margin: 0; box-shadow: none; height: 297mm; }
-            .controls, .del-btn { display: none !important; }
-            .inp-field { border: none !important; }
-        }
+     @media print {
+    /* Browser ka default header, footer aur date hatane ke liye */
+    @page {
+        size: auto;
+        margin: 10mm; 
+    }
+
+    body { 
+        background: none; 
+    }
+
+    .page { 
+        margin: 0; 
+        box-shadow: none; 
+        height: 297mm; 
+    }
+
+    .controls, .del-btn { 
+        display: none !important; 
+    }
+
+    
+    .inp-field { 
+        border: none !important; 
+    }
+}
     </style>
 </head>
 <body>
@@ -96,7 +116,7 @@
 </div>
 
 <div class="page">
-    <img src="images/header.png" alt="Header" class="header-img">
+    <img src="images/header.jpeg" alt="Header" class="header-img">
 
     <div class="content-wrap">
         <div class="date-line">
@@ -148,7 +168,7 @@
         </div>
     </div>
 
-    <img src="images/footer.png" alt="Footer" class="footer-img">
+    <img src="images/footer.jpeg" alt="Footer" class="footer-img">
 </div>
 
 <script>

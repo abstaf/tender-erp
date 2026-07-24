@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swarna — Gold Pattern Matcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0F1218;
+    --panel: #171B24;
+    --panel-2: #1D222D;
+    --line: #2A3040;
+    --text: #E9E7DD;
+    --muted: #8C90A0;
+    --gold: #D4A62A;
+    --gold-dim: #8A712A;
+    --up: #4C9A6A;
+    --up-dim: #294A38;
+    --down: #C0524A;
+    --down-dim: #4A2A28;
+    --font-ui: 'Space Grotesk', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    min-height:100vh;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 34px 34px;
+    background-position: -1px -1px;
+    background-attachment: fixed;
+  }
+  .backdrop{ background: rgba(15,18,24,0.94); min-height:100vh; }
+  header{
+    padding: 22px 28px 18px;
+    border-bottom: 1px solid var(--line);
+    display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;
+  }
+  header .mark{
+    font-family: var(--font-mono); color: var(--gold); font-size:13px;
+    border:1px solid var(--gold-dim); padding:3px 8px; border-radius:3px; letter-spacing:.08em;
+  }
+  header h1{ font-size:21px; font-weight:600; letter-spacing:-0.01em; }
+  header p{ color:var(--muted); font-size:13px; width:100%; margin-top:4px; }
+
+  .layout{
+    display:grid; grid-template-columns: 380px 1fr; gap:0; align-items:start;
+  }
+  @media (max-width: 920px){ .layout{ grid-template-columns: 1fr; } }
+
+  .rail{
+    padding: 20px; border-right:1px solid var(--line);
+    display:flex; flex-direction:column; gap:18px;
+  }
+  .main{ padding:20px; display:flex; flex-direction:column; gap:18px; min-width:0; }
+
+  .card{
+    background: var(--panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:16px;
+  }
+  .card h2{
+    font-size:12px; text-transform:uppercase; letter-spacing:.09em; color:var(--gold);
+    display:flex; align-items:center; gap:8px; margin-bottom:12px; font-weight:600;
+  }
+  .card h2 .num{
+    font-family:var(--font-mono); background:var(--gold); color:#14171E;
+    width:18px; height:18px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:600;
+  }
+
+  .tabs{ display:flex; gap:4px; margin-bottom:12px; background:var(--panel-2); border-radius:6px; padding:3px; }
+  .tab-btn{
+    flex:1; background:transparent; border:none; color:var(--muted); padding:7px 8px; border-radius:5px;
+    font-family:var(--font-ui); font-size:12.5px; cursor:pointer; transition:.15s;
+  }
+  .tab-btn.active{ background:var(--gold); color:#14171E; font-weight:600; }
+  .tab-panel{ display:none; } .tab-panel.active{ display:block; }
+
+  textarea{
+    width:100%; background:var(--panel-2); border:1px solid var(--line); color:var(--text);
+    font-family:var(--font-mono); font-size:11.5px; border-radius:6px; padding:9px; resize:vertical;
+    min-height:80px;
+  }
+  input[type=file]{ font-size:12px; color:var(--muted); width:100%; }
+  input[type=number], input[type=text]{
+    background:var(--panel-2); border:1px solid var(--line); color:var(--text);
+    font-family:var(--font-mono); border-radius:5px; padding:6px 8px; font-size:12.5px; width:100%;
+  }
+  label.small{ font-size:11px; color:var(--muted); display:block; margin-bottom:4px; }
+  .btn{
+    background:var(--gold); color:#14171E; border:none; padding:9px 14px; border-radius:6px;
+    font-family:var(--font-ui); font-weight:600; font-size:13px; cursor:pointer; transition:.15s;
+  }
+  .btn:hover{ filter:brightness(1.08); }
+  .btn.ghost{ background:transparent; border:1px solid var(--line); color:var(--text); font-weight:500; }
+  .btn.ghost:hover{ border-color:var(--gold-dim); }
+  .btn.small{ padding:5px 10px; font-size:11.5px; }
+  .row{ display:flex; gap:8px; }
+  .row > *{ flex:1; }
+
+  .candle-list{ display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
+  .candle-row{ display:grid; grid-template-columns: 22px 1fr 1fr 1fr 1fr 22px; gap:6px; align-items:center; }
+  .candle-row span{ font-family:var(--font-mono); font-size:11px; color:var(--muted); text-align:center; }
+  .candle-row input{ padding:5px 6px; font-size:11px; }
+  .rm{ background:var(--down-dim); color:var(--down); border:none; border-radius:4px; width:22px; height:22px; cursor:pointer; font-size:12px; }
+
+  #drawCanvas{ width:100%; height:150px; background:var(--panel-2); border:1px dashed var(--line); border-radius:6px; cursor:crosshair; touch-action:none; }
+
+  .slider-row{ margin-bottom:10px; }
+  .slider-row .val{ font-family:var(--font-mono); color:var(--gold); float:right; font-size:12px; }
+  input[type=range]{ width:100%; accent-color: var(--gold); }
+
+  .status{ font-size:11.5px; color:var(--muted); font-family:var(--font-mono); margin-top:6px; min-height:14px; }
+  .status.ok{ color:var(--up); }
+  .status.warn{ color:var(--down); }
+
+  canvas#mainChart{ width:100%; height:340px; background:var(--panel); border:1px solid var(--line); border-radius:8px; display:block; }
+
+  .summary-grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:10px; }
+  @media (max-width:700px){ .summary-grid{ grid-template-columns: repeat(2,1fr); } }
+  .stat{ background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; }
+  .stat .label{ font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin-bottom:6px; }
+  .stat .value{ font-family:var(--font-mono); font-size:22px; font-weight:600; }
+  .stat .value.up{ color:var(--up); } .stat .value.down{ color:var(--down); }
+
+  .matches{ display:flex; flex-direction:column; gap:8px; }
+  .match-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px;
+    display:grid; grid-template-columns: 90px 1fr auto; gap:12px; align-items:center;
+  }
+  .match-card .date{ font-family:var(--font-mono); font-size:11px; color:var(--muted); }
+  .match-card canvas{ width:100%; height:38px; }
+  .badge{ font-family:var(--font-mono); font-size:12px; font-weight:600; padding:4px 9px; border-radius:5px; white-space:nowrap; }
+  .badge.up{ background:var(--up-dim); color:var(--up); }
+  .badge.down{ background:var(--down-dim); color:var(--down); }
+  .badge.flat{ background:var(--panel-2); color:var(--muted); }
+  .sim{ font-family:var(--font-mono); font-size:10.5px; color:var(--gold-dim); margin-top:2px; }
+
+  .empty{ color:var(--muted); font-size:13px; text-align:center; padding:30px 10px; }
+  .footnote{ color:var(--muted); font-size:11px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="backdrop">
+  <header>
+    <span class="mark">XAU/USD</span>
+    <h1>Gold Pattern Matcher</h1>
+    <p>Apna candle pattern do, tool historical data me match dhoondh kar batayega uske baad price kaha gayi thi.</p>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT RAIL -->
+    <div class="rail">
+
+      <div class="card">
+        <h2><span class="num">1</span>Historical Data Do</h2>
+        <div class="tabs">
+          <button class="tab-btn active" data-datatab="paste">Paste CSV</button>
+          <button class="tab-btn" data-datatab="upload">Upload File</button>
+          <button class="tab-btn" data-datatab="sample">Sample Data</button>
+        </div>
+        <div class="tab-panel active" data-datapanel="paste">
+          <label class="small">Format: Date,Open,High,Low,Close (MT4/MT5 export bhi chalega)</label>
+          <textarea id="csvPaste" placeholder="2024.01.02,2062.30,2071.10,2058.40,2069.85
+2024.01.03,2069.85,2075.20,2063.00,2064.10
+..."></textarea>
+          <div class="row" style="margin-top:8px;"><button class="btn small" id="loadPasteBtn">Data Load Karo</button></div>
+        </div>
+        <div class="tab-panel" data-datapanel="upload">
+          <input type="file" id="csvFile" accept=".csv,.txt">
+          <div class="footnote" style="margin-top:8px;">Exness/MT4/MT5 se "Export" kiya CSV/TXT file yahan daalo.</div>
+        </div>
+        <div class="tab-panel" data-datapanel="sample">
+          <div class="footnote" style="margin-bottom:8px;">Bina apne data ke tool test karne ke liye ek synthetic gold-jaisa dataset generate karega (real price nahi hai — sirf practice ke liye).</div>
+          <button class="btn small ghost" id="sampleBtn">Sample Dataset Generate Karo</button>
+        </div>
+        <div class="status" id="dataStatus">Koi data load nahi hua.</div>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">2</span>Apna Pattern Banao</h2>
+        <div class="tabs">
+          <button class="tab-btn active" data-modetab="candles">Candles Se</button>
+          <button class="tab-btn" data-modetab="draw">Line Draw Karo</button>
+        </div>
+
+        <div class="tab-panel active" data-modepanel="candles">
+          <div class="candle-row" style="margin-bottom:4px;">
+            <span></span><span>Open</span><span>High</span><span>Low</span><span>Close</span><span></span>
+          </div>
+          <div class="candle-list" id="candleList"></div>
+          <div class="row">
+            <button class="btn ghost small" id="addCandleBtn">+ Candle Jodo</button>
+            <button class="btn ghost small" id="resetCandleBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-modepanel="draw">
+          <canvas id="drawCanvas"></canvas>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn ghost small" id="clearDrawBtn">Clear</button>
+          </div>
+          <div class="slider-row" style="margin-top:10px;">
+            <label class="small">Ye line kitni candles jaisi hai <span class="val" id="ptsVal">10</span></label>
+            <input type="range" id="ptsSlider" min="3" max="20" value="10">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="num">3</span>Analysis Settings</h2>
+        <div class="slider-row">
+          <label class="small">Match ke baad kitni candles dekhein <span class="val" id="lookVal">5</span></label>
+          <input type="range" id="lookSlider" min="1" max="20" value="5">
+        </div>
+        <div class="slider-row">
+          <label class="small">Minimum similarity <span class="val" id="simVal">80%</span></label>
+          <input type="range" id="simSlider" min="50" max="98" value="80">
+        </div>
+        <button class="btn" id="runBtn" style="width:100%; margin-top:4px;">Pattern Analyze Karo</button>
+      </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+      <div class="card">
+        <h2 style="margin-bottom:10px;">Chart <span style="color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0; font-family:var(--font-mono); font-size:11px;" id="chartMeta"></span></h2>
+        <canvas id="mainChart"></canvas>
+      </div>
+
+      <div id="resultsArea">
+        <div class="card"><div class="empty">Data load karo, pattern banao, aur "Pattern Analyze Karo" dabao — result yahan aayega.</div></div>
+      </div>
+
+      <div class="footnote">
+        Ye tool sirf historical shape-matching hai — koi financial advice nahi. Past pattern repeat hoga, ye guarantee nahi hoti. Apna risk khud manage karo.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------------- STATE ---------------- */
+let history = []; // {label, o,h,l,c}
+let candles = [ {o:'',h:'',l:'',c:''}, {o:'',h:'',l:'',c:''}, {o:'',h:'',l:'',c:''} ];
+let drawPoints = [];
+let activeMode = 'candles';
+
+/* ---------------- TABS ---------------- */
+document.querySelectorAll('[data-datatab]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-datatab]').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('[data-datapanel]').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelector(`[data-datapanel="${btn.dataset.datatab}"]`).classList.add('active');
+  });
+});
+document.querySelectorAll('[data-modetab]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-modetab]').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('[data-modepanel]').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelector(`[data-modepanel="${btn.dataset.modetab}"]`).classList.add('active');
+    activeMode = btn.dataset.modetab;
+  });
+});
+
+/* ---------------- SLIDERS ---------------- */
+const ptsSlider = document.getElementById('ptsSlider');
+ptsSlider.addEventListener('input', ()=> document.getElementById('ptsVal').textContent = ptsSlider.value);
+const lookSlider = document.getElementById('lookSlider');
+lookSlider.addEventListener('input', ()=> document.getElementById('lookVal').textContent = lookSlider.value);
+const simSlider = document.getElementById('simSlider');
+simSlider.addEventListener('input', ()=> document.getElementById('simVal').textContent = simSlider.value + '%');
+
+/* ---------------- CANDLE BUILDER ---------------- */
+function renderCandleList(){
+  const el = document.getElementById('candleList');
+  el.innerHTML = '';
+  candles.forEach((c,i)=>{
+    const row = document.createElement('div');
+    row.className = 'candle-row';
+    row.innerHTML = `
+      <span>${i+1}</span>
+      <input type="number" step="0.01" value="${c.o}" data-i="${i}" data-f="o">
+      <input type="number" step="0.01" value="${c.h}" data-i="${i}" data-f="h">
+      <input type="number" step="0.01" value="${c.l}" data-i="${i}" data-f="l">
+      <input type="number" step="0.01" value="${c.c}" data-i="${i}" data-f="c">
+      <button class="rm" data-rm="${i}">×</button>
+    `;
+    el.appendChild(row);
+  });
+  el.querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input', e=>{
+      const i = +e.target.dataset.i, f = e.target.dataset.f;
+      candles[i][f] = e.target.value;
+    });
+  });
+  el.querySelectorAll('[data-rm]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      candles.splice(+b.dataset.rm,1);
+      renderCandleList();
+    });
+  });
+}
+document.getElementById('addCandleBtn').addEventListener('click', ()=>{
+  if(candles.length>=12) return;
+  candles.push({o:'',h:'',l:'',c:''});
+  renderCandleList();
+});
+document.getElementById('resetCandleBtn').addEventListener('click', ()=>{
+  candles = [ {o:'',h:'',l:'',c:''}, {o:'',h:'',l:'',c:''}, {o:'',h:'',l:'',c:''} ];
+  renderCandleList();
+});
+renderCandleList();
+
+/* ---------------- DRAW CANVAS ---------------- */
+const drawCanvas = document.getElementById('drawCanvas');
+const dctx = drawCanvas.getContext('2d');
+function fitDrawCanvas(){
+  drawCanvas.width = drawCanvas.clientWidth * devicePixelRatio;
+  drawCanvas.height = drawCanvas.clientHeight * devicePixelRatio;
+  dctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  redrawDraw();
+}
+window.addEventListener('resize', fitDrawCanvas);
+let isDrawing = false;
+function getPos(e){
+  const rect = drawCanvas.getBoundingClientRect();
+  const cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+  const cy = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+  return {x:cx, y:cy};
+}
+function redrawDraw(){
+  const w = drawCanvas.clientWidth, h = drawCanvas.clientHeight;
+  dctx.clearRect(0,0,w,h);
+  if(drawPoints.length<2) return;
+  dctx.strokeStyle = '#D4A62A';
+  dctx.lineWidth = 2;
+  dctx.beginPath();
+  dctx.moveTo(drawPoints[0].x, drawPoints[0].y);
+  drawPoints.forEach(p=>dctx.lineTo(p.x,p.y));
+  dctx.stroke();
+}
+['mousedown','touchstart'].forEach(ev=>drawCanvas.addEventListener(ev, e=>{
+  isDrawing = true; drawPoints = [getPos(e)]; e.preventDefault();
+}));
+['mousemove','touchmove'].forEach(ev=>drawCanvas.addEventListener(ev, e=>{
+  if(!isDrawing) return;
+  drawPoints.push(getPos(e)); redrawDraw(); e.preventDefault();
+}));
+['mouseup','mouseleave','touchend'].forEach(ev=>drawCanvas.addEventListener(ev, ()=> isDrawing=false));
+document.getElementById('clearDrawBtn').addEventListener('click', ()=>{ drawPoints=[]; redrawDraw(); });
+setTimeout(fitDrawCanvas, 50);
+
+/* resample a drawn stroke (pixel points, y inverted = price) into N close values */
+function resampleDraw(points, n){
+  if(points.length<2) return null;
+  const xs = points.map(p=>p.x);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const span = maxX-minX || 1;
+  const out = [];
+  for(let i=0;i<n;i++){
+    const targetX = minX + (span*i/(n-1));
+    let best = points[0], bestD = Infinity;
+    points.forEach(p=>{ const d = Math.abs(p.x-targetX); if(d<bestD){bestD=d; best=p;} });
+    out.push(-best.y); // invert y: canvas down = low price
+  }
+  return out;
+}
+
+/* ---------------- CSV PARSING ---------------- */
+function parseCSV(text){
+  const lines = text.split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length>0);
+  const rows = [];
+  const numRe = /^-?\d+(\.\d+)?$/;
+  lines.forEach(line=>{
+    const tokens = line.split(/[,;\t]/).map(t=>t.trim());
+    const numericIdx = [];
+    tokens.forEach((t,i)=>{ if(numRe.test(t)) numericIdx.push(i); });
+    if(numericIdx.length < 4) return; // skip header / bad row
+    const last4 = numericIdx.slice(-5).length===5 ? numericIdx.slice(-5,-1) : numericIdx.slice(-4);
+    const [oi,hi,li,ci] = last4.length===4 ? last4 : numericIdx.slice(0,4);
+    const labelTokens = tokens.filter((t,i)=> !numericIdx.includes(i));
+    const label = labelTokens.join(' ') || `#${rows.length+1}`;
+    const o = parseFloat(tokens[oi]), h = parseFloat(tokens[hi]), l = parseFloat(tokens[li]), c = parseFloat(tokens[ci]);
+    if([o,h,l,c].some(v=>isNaN(v))) return;
+    rows.push({label,o,h,l,c});
+  });
+  return rows;
+}
+
+function loadHistory(rows, sourceLabel){
+  if(rows.length < 20){
+    setDataStatus(`Sirf ${rows.length} candles mile — kam se kam ~20 candles ka data chahiye.`, true);
+    return;
+  }
+  history = rows;
+  setDataStatus(`${history.length} candles load ho gayi (${sourceLabel}).`, false);
+  document.getElementById('chartMeta').textContent = `${history.length} candles · ${history[0].label} → ${history[history.length-1].label}`;
+  drawMainChart([]);
+}
+function setDataStatus(msg, warn){
+  const el = document.getElementById('dataStatus');
+  el.textContent = msg;
+  el.className = 'status ' + (warn ? 'warn' : 'ok');
+}
+
+document.getElementById('loadPasteBtn').addEventListener('click', ()=>{
+  const rows = parseCSV(document.getElementById('csvPaste').value);
+  loadHistory(rows, 'pasted CSV');
+});
+document.getElementById('csvFile').addEventListener('change', (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=> loadHistory(parseCSV(reader.result), file.name);
+  reader.readAsText(file);
+});
+document.getElementById('sampleBtn').addEventListener('click', ()=>{
+  loadHistory(generateSample(600), 'synthetic sample');
+});
+
+function generateSample(n){
+  let price = 2350;
+  const rows = [];
+  let trend = 0;
+  for(let i=0;i<n;i++){
+    if(i % 40 === 0) trend = (Math.random()-0.5)*0.6;
+    const drift = trend + (Math.random()-0.5)*1.4;
+    const o = price;
+    const c = o + drift;
+    const h = Math.max(o,c) + Math.random()*1.2;
+    const l = Math.min(o,c) - Math.random()*1.2;
+    price = c;
+    const d = new Date(2024,0,1); d.setDate(d.getDate()+i);
+    rows.push({label:d.toISOString().slice(0,10), o:+o.toFixed(2), h:+h.toFixed(2), l:+l.toFixed(2), c:+c.toFixed(2)});
+  }
+  return rows;
+}
+
+/* ---------------- MAIN CHART ---------------- */
+const mainCanvas = document.getElementById('mainChart');
+function fitMainCanvas(){
+  mainCanvas.width = mainCanvas.clientWidth * devicePixelRatio;
+  mainCanvas.height = mainCanvas.clientHeight * devicePixelRatio;
+  const ctx = mainCanvas.getContext('2d');
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+window.addEventListener('resize', ()=>{ fitMainCanvas(); drawMainChart(window.__lastMatches || []); });
+fitMainCanvas();
+
+function drawMainChart(matches){
+  const ctx = mainCanvas.getContext('2d');
+  const w = mainCanvas.clientWidth, h = mainCanvas.clientHeight;
+  ctx.clearRect(0,0,w,h);
+  if(history.length===0){
+    ctx.fillStyle = '#8C90A0'; ctx.font = '13px "IBM Plex Mono"';
+    ctx.fillText('Data load karne ke baad chart yahan dikhega', 16, h/2);
+    return;
+  }
+  const visible = history.slice(-500);
+  const offset = history.length - visible.length;
+  const highs = visible.map(c=>c.h), lows = visible.map(c=>c.l);
+  const maxP = Math.max(...highs), minP = Math.min(...lows);
+  const pad = (maxP-minP)*0.08 || 1;
+  const top = maxP+pad, bottom = minP-pad;
+  const padL = 8, padR = 8, padT = 10, padB = 10;
+  const plotW = w-padL-padR, plotH = h-padT-padB;
+  const cw = plotW/visible.length;
+  const y = p => padT + (top-p)/(top-bottom)*plotH;
+  const x = i => padL + i*cw + cw/2;
+
+  // gridlines
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const gy = padT + plotH*i/4;
+    ctx.beginPath(); ctx.moveTo(padL,gy); ctx.lineTo(w-padR,gy); ctx.stroke();
+    const priceVal = top - (top-bottom)*i/4;
+    ctx.fillStyle = '#8C90A0'; ctx.font = '10px "IBM Plex Mono"';
+    ctx.fillText(priceVal.toFixed(1), w-padR-52, gy-2);
+  }
+
+  // match highlight bands (behind candles)
+  matches.forEach(m=>{
+    const s = m.start-offset, e = m.end-offset;
+    if(e<0 || s>visible.length) return;
+    const x1 = padL + Math.max(s,0)*cw, x2 = padL + Math.min(e+1,visible.length)*cw;
+    ctx.fillStyle = m.direction==='up' ? 'rgba(76,154,106,0.14)' : m.direction==='down' ? 'rgba(192,82,74,0.14)' : 'rgba(140,144,160,0.10)';
+    ctx.fillRect(x1, padT, x2-x1, plotH);
+  });
+
+  // candlesticks
+  visible.forEach((c,i)=>{
+    const bull = c.c >= c.o;
+    ctx.strokeStyle = ctx.fillStyle = bull ? '#4C9A6A' : '#C0524A';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x(i), y(c.h)); ctx.lineTo(x(i), y(c.l)); ctx.stroke();
+    const bodyTop = y(Math.max(c.o,c.c)), bodyBot = y(Math.min(c.o,c.c));
+    const bw = Math.max(cw*0.6, 1);
+    ctx.fillRect(x(i)-bw/2, bodyTop, bw, Math.max(bodyBot-bodyTop,1));
+  });
+
+  // last price marker
+  const last = visible[visible.length-1];
+  ctx.strokeStyle = 'rgba(212,166,42,0.5)'; ctx.setLineDash([3,3]);
+  ctx.beginPath(); ctx.moveTo(padL, y(last.c)); ctx.lineTo(w-padR, y(last.c)); ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+/* ---------------- PATTERN MATCHING ---------------- */
+function normalize(arr){
+  const min = Math.min(...arr), max = Math.max(...arr);
+  const range = (max-min) || 1;
+  return arr.map(v => (v-min)/range);
+}
+function pearson(a,b){
+  const n = a.length;
+  const meanA = a.reduce((s,v)=>s+v,0)/n, meanB = b.reduce((s,v)=>s+v,0)/n;
+  let num=0, denA=0, denB=0;
+  for(let i=0;i<n;i++){ const da=a[i]-meanA, db=b[i]-meanB; num+=da*db; denA+=da*da; denB+=db*db; }
+  const den = Math.sqrt(denA*denB);
+  return den===0 ? 0 : num/den;
+}
+
+function buildQuery(){
+  if(activeMode === 'candles'){
+    const vals = candles.map(c=>parseFloat(c.c)).filter(v=>!isNaN(v));
+    if(vals.length < 2) return null;
+    return vals;
+  } else {
+    const n = +ptsSlider.value;
+    return resampleDraw(drawPoints, n);
+  }
+}
+
+function runAnalysis(){
+  const resultsArea = document.getElementById('resultsArea');
+  if(history.length < 20){
+    resultsArea.innerHTML = `<div class="card"><div class="empty">Pehle historical data load karo (kam se kam ~20 candles).</div></div>`;
+    return;
+  }
+  const query = buildQuery();
+  if(!query || query.length < 2){
+    resultsArea.innerHTML = `<div class="card"><div class="empty">Pehle pattern banao — candles bharo ya line draw karo.</div></div>`;
+    return;
+  }
+  const L = query.length;
+  const lookahead = +lookSlider.value;
+  const threshold = (+simSlider.value)/100;
+  const closes = history.map(c=>c.c);
+  const qNorm = normalize(query);
+
+  const candidates = [];
+  for(let i=0; i <= closes.length - L - lookahead; i++){
+    const window = closes.slice(i, i+L);
+    const wNorm = normalize(window);
+    const score = pearson(qNorm, wNorm);
+    if(score >= threshold){
+      candidates.push({start:i, end:i+L-1, score});
+    }
+  }
+  candidates.sort((a,b)=> b.score - a.score);
+  const accepted = [];
+  candidates.forEach(c=>{
+    if(accepted.every(a => Math.abs(a.start - c.start) >= L)) accepted.push(c);
+  });
+  const top = accepted.slice(0, 15).sort((a,b)=>a.start-b.start);
+
+  top.forEach(m=>{
+    const endClose = closes[m.end];
+    const futureClose = closes[m.end + lookahead];
+    const pct = (futureClose - endClose)/endClose*100;
+    m.pct = pct;
+    m.direction = pct > 0.05 ? 'up' : pct < -0.05 ? 'down' : 'flat';
+  });
+
+  window.__lastMatches = top;
+  drawMainChart(top);
+  renderResults(top, lookahead, L);
+}
+
+function renderResults(matches, lookahead, L){
+  const area = document.getElementById('resultsArea');
+  if(matches.length === 0){
+    area.innerHTML = `<div class="card"><div class="empty">Koi similar pattern nahi mila. Similarity threshold thoda kam karke dobara try karo.</div></div>`;
+    return;
+  }
+  const up = matches.filter(m=>m.direction==='up').length;
+  const down = matches.filter(m=>m.direction==='down').length;
+  const flat = matches.length - up - down;
+  const avgPct = matches.reduce((s,m)=>s+m.pct,0)/matches.length;
+
+  let html = `<div class="card">
+    <h2>Summary — ${matches.length} milte-julte pattern mile</h2>
+    <div class="summary-grid">
+      <div class="stat"><div class="label">Total Matches</div><div class="value">${matches.length}</div></div>
+      <div class="stat"><div class="label">Uske Baad UP</div><div class="value up">${up} (${Math.round(up/matches.length*100)}%)</div></div>
+      <div class="stat"><div class="label">Uske Baad DOWN</div><div class="value down">${down} (${Math.round(down/matches.length*100)}%)</div></div>
+      <div class="stat"><div class="label">Avg Move (${lookahead} candles)</div><div class="value ${avgPct>=0?'up':'down'}">${avgPct>=0?'+':''}${avgPct.toFixed(2)}%</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Match Details</h2>
+    <div class="matches" id="matchList"></div>
+  </div>`;
+  area.innerHTML = html;
+
+  const listEl = document.getElementById('matchList');
+  matches.slice().reverse().forEach(m=>{
+    const item = document.createElement('div');
+    item.className = 'match-card';
+    const startLabel = history[m.start].label;
+    item.innerHTML = `
+      <div>
+        <div class="date">${startLabel}</div>
+        <div class="sim">${Math.round(m.score*100)}% match</div>
+      </div>
+      <canvas class="spark"></canvas>
+      <span class="badge ${m.direction}">${m.direction==='up'?'▲':m.direction==='down'?'▼':'—'} ${m.pct>=0?'+':''}${m.pct.toFixed(2)}%</span>
+    `;
+    listEl.appendChild(item);
+    const sc = item.querySelector('.spark');
+    requestAnimationFrame(()=> drawSpark(sc, m, L, lookahead));
+  });
+}
+
+function drawSpark(canvas, m, L, lookahead){
+  canvas.width = canvas.clientWidth * devicePixelRatio;
+  canvas.height = canvas.clientHeight * devicePixelRatio;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const series = history.slice(m.start, m.end+1+lookahead).map(c=>c.c);
+  const min = Math.min(...series), max = Math.max(...series);
+  const range = (max-min)||1;
+  const stepX = w/(series.length-1);
+  const py = v => h - ((v-min)/range)*h;
+  ctx.lineWidth = 1.6;
+  const patternLen = L;
+  // pattern part
+  ctx.strokeStyle = '#D4A62A';
+  ctx.beginPath();
+  series.slice(0,patternLen).forEach((v,i)=>{ const px=i*stepX, y2=py(v); i===0?ctx.moveTo(px,y2):ctx.lineTo(px,y2); });
+  ctx.stroke();
+  // future part
+  ctx.strokeStyle = m.direction==='up' ? '#4C9A6A' : m.direction==='down' ? '#C0524A' : '#8C90A0';
+  ctx.beginPath();
+  series.slice(patternLen-1).forEach((v,i)=>{ const px=(patternLen-1+i)*stepX, y2=py(v); i===0?ctx.moveTo(px,y2):ctx.lineTo(px,y2); });
+  ctx.stroke();
+  // divider
+  ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+  ctx.setLineDash([2,2]);
+  ctx.beginPath(); ctx.moveTo((patternLen-1)*stepX,0); ctx.lineTo((patternLen-1)*stepX,h); ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+document.getElementById('runBtn').addEventListener('click', runAnalysis);
+</script>
+</body>
+</html>

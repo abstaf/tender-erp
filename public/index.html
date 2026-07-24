@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Aniraj Builders</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root { --accent: #10b981; --bg: #f9fafb; }
-        body { font-family: 'Inter', sans-serif; background: var(--bg); display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-        .login-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); width: 100%; max-width: 380px; text-align: center; }
-        .logo-img { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 20px; border: 3px solid #f3f4f6; }
-        h2 { margin-bottom: 10px; color: #111827; }
-        p { color: #6b7280; font-size: 14px; margin-bottom: 30px; }
-        input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #e5e7eb; border-radius: 10px; box-sizing: border-box; font-size: 14px; outline: none; }
+        body { font-family: 'Baloo Bhai 2', sans-serif; background: var(--bg); display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .login-card { background: white; padding: 32px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); width: 100%; max-width: 340px; text-align: center; box-sizing: border-box; }
+        .logo-img { width: 64px; height: 64px; border-radius: 50%; margin-bottom: 16px; border: 3px solid #f3f4f6; object-fit: cover; }
+        h2 { margin: 0 0 6px; color: #111827; font-size: 19px; }
+        p { color: #6b7280; font-size: 12px; margin-bottom: 22px; }
+        input { width: 100%; padding: 10px 12px; margin-bottom: 12px; border: 1px solid #e5e7eb; border-radius: 8px; box-sizing: border-box; font-size: 12.5px; outline: none; font-family: inherit; }
         input:focus { border-color: var(--accent); }
-        button { width: 100%; padding: 12px; background: var(--accent); color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        button { width: 100%; padding: 11px; background: var(--accent); color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 12.5px; cursor: pointer; transition: 0.2s; }
         button:hover { opacity: 0.9; transform: translateY(-1px); }
     </style>
 </head>
@@ -30,7 +30,7 @@
     <input type="password" id="password" placeholder="Password">
     <button onclick="handleLogin()" id="loginBtn">Login to Dashboard</button>
 </div>
-<script src="./supabse.js"></script>
+<script src="./js/supabse.js"></script>
 <script>
   
     async function handleLogin() {

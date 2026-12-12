@@ -30,7 +30,6 @@
             overflow: hidden; 
         }
 
-        /* --- 1. FIXED TOP BAR --- */
         .top-bar { 
             background: white; 
             padding: 6px 12px; 
@@ -64,11 +63,10 @@
             box-shadow: 0 0 0 2px #c7d2fe;
         }
 
-        /* --- 2. PERFECTLY FREEZED TABLE CONTAINER --- */
         .table-container { 
             background: white; 
             border: 1px solid var(--border); 
-            overflow: auto; /* Table scroll isi area me hoga */
+            overflow: auto;
             border-radius: 8px; 
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); 
             margin: 10px;
@@ -81,10 +79,8 @@
         
         th, td { border: 1px solid var(--border); padding: 3px 6px; text-align: left; }
 
-        /* Sr. No. column */
         .sno-col { width: 34px; text-align: center; color: #64748b; font-weight: 600; }
         
-        /* [FREEZE] - Left Column (Item Description) */
         .sticky-col { 
             position: sticky; 
             left: 0; 
@@ -95,20 +91,17 @@
             border-right: 2px solid var(--border); 
         }
         
-        /* [FREEZE] - Main Table Headers */
         thead th { 
             background: #f8fafc; 
             position: sticky; 
             top: 0; 
-            z-index: 20; /* High z-index is must */
+            z-index: 20;
         }
         
-        /* Z-index hierarchy for top-left intersection corner */
         thead th.sticky-col { z-index: 25; }
 
-        /* [FREEZE] - Sub Header (2nd Row of thead) */
         thead tr:nth-child(2) th {
-            top: 25px; /* adjust according to the previous header height */
+            top: 25px;
             z-index: 20;
         }
         
@@ -123,10 +116,9 @@
         }
         .num { text-align: right; font-family: 'Monaco', monospace; }
 
-        /* [FREEZE] - Last Two Rows (GRAND TOTALS & MARGIN ANALYSIS) */
         .sticky-footer-row-1 {
             position: sticky;
-            bottom: 27px; /* analysis row height approx */
+            bottom: 27px;
             background: #f8fafc !important;
             z-index: 15;
             font-weight: 800;
@@ -140,14 +132,12 @@
             font-weight: 800;
         }
         
-        /* Ensure the fixed left text doesn't hide behind scrolling rows on footer */
         .sticky-footer-row-1 .sticky-col,
         .sticky-footer-row-2 .sticky-col {
             z-index: 16;
             background: inherit !important;
         }
 
-        /* Modal Styles */
         .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2000; align-items: center; justify-content: center; }
         .modal-content { background: white; padding: 30px; border-radius: 15px; width: 450px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
         
@@ -157,7 +147,6 @@
 
         .btn-add { background: #10b981; color: white; border: none; padding: 6px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 11px; }
         
-        /* --- 3. FIXED SAVE BAR --- */
         .footer-bar {
             height: var(--footer-h);
             background: white;
@@ -194,40 +183,38 @@
             padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px;
             font-size: 11px; font-weight: 600; color: #475569; background: white; outline: none; cursor: pointer;
         }
-         .back-btn {
-    background: white;
-    color: #475569; /* Slate grey color */
-    border: 1px solid #e2e8f0; /* Subtle light border */
-    padding: 8px 16px;
-    border-radius: 8px; /* Rounded corners */
-    font-size: 13px;
-    font-weight: 550;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    transition: all 0.2s ease;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.05); /* Light shadow */
-}
-
-.back-btn:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-    color: #1e293b; /* Hover par thoda dark text */
-}
-
-.back-btn i {
-    font-size: 15px;
-    color: #64748b; /* Icon color slightly lighter */
-}
+        .back-btn {
+            background: white;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 550;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .back-btn:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+            color: #1e293b;
+        }
+        .back-btn i {
+            font-size: 15px;
+            color: #64748b;
+        }
     </style>
 </head>
 <body>
 
 <div class="top-bar">
-      <button class="back-btn" onclick="window.location.href='dashboard.html'">
-            <i class="fa-solid fa-arrow-left"></i> Dashboard
-        </button>
+    <button class="back-btn" onclick="window.location.href='dashboard.html'">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </button>
     <span style="font-weight: 700; font-size: 11px; color: #475569;">SELECT TENDERS:</span>
     <div id="idSelector" class="chip-container"></div>
     
@@ -300,14 +287,18 @@
         </div>
     </div>
 </div>
+
 <script src="./js/supabse.js"></script>
 <script>
-
-
-    // Indian number format helper (e.g. 1960417 -> 19,60,417)
     function formatINR(num) {
         num = Number(num) || 0;
         return num.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    }
+
+    function normalizeWorkTypes(wt) {
+        if (Array.isArray(wt)) return wt.filter(Boolean).map(s => String(s).trim());
+        if (typeof wt === 'string' && wt.trim() !== '') return [wt.trim()];
+        return [];
     }
 
     let selectedIDs = [];
@@ -315,9 +306,8 @@
     let masterItems = [];
     let tenderDataMap = {};
     let tenderTotals = {}; 
-    let tenderWorkTypeMap = {}; // tender_id -> work_type (isi se niche item list filter hogi)
+    let tenderWorkTypeMap = {};
 
-    // --- INITIALIZATION ---
     async function init() {
         const { data: tenders } = await _supabase.from('tenders').select('tender_id,name_of_work').is('submission_id', null);
         const selector = document.getElementById('idSelector');
@@ -336,14 +326,11 @@
     }
 
     async function refreshMasterItems() {
-        // Item Master page mein jo drag-drop se sort_order set kiya hai,
-        // usi sequence mein items yahan bhi dikhein (id se nahi)
         const { data: items } = await _supabase.from('Comparison_data').select('*').order('sort_order', { ascending: true, nullsFirst: false });
         masterItems = items || [];
-        if(selectedIDs.length > 0) renderTable();
+        if (selectedIDs.length > 0) renderTable();
     }
 
-    // --- SAVE NEW MASTER ITEM (From Modal) ---
     async function saveMasterItem() {
         const name = document.getElementById('itemName').value;
         const unit = document.getElementById('itemUnit').value;
@@ -351,14 +338,13 @@
         const estRate = parseFloat(document.getElementById('itemEstRate').value) || 0;
         const actRate = parseFloat(document.getElementById('itemActRate').value) || 0;
         const pricingDept = document.getElementById('pricingDept').value;
-        const diffPct = ((estRate - actRate) / estRate) * 100;
+        const diffPct = estRate > 0 ? ((actRate - estRate) / estRate) * 100 : 0;
 
         if (!name || !unit) {
             alert("Please fill Item Name and Unit!");
             return;
         }
 
-        // Naya item bhi sabse upar (1st) dikhe - Item Master jaisa hi behaviour
         const minOrder = masterItems.length > 0
             ? Math.min(...masterItems.map(i => (i.sort_order ?? 0)))
             : 1000;
@@ -367,7 +353,7 @@
         const newItem = {
             item_name: name,
             unit: unit,
-            work_type: workType,
+            work_type: workType ? [workType] : [],
             estimate_rate: estRate,
             actual_cost_rate: actRate,
             department_name: pricingDept,
@@ -375,19 +361,17 @@
             sort_order: newSortOrder
         };
 
-        // Supabase Insert
         const { error } = await _supabase.from('Comparison_data').insert([newItem]);
 
         if (error) {
             alert("Error saving item: " + error.message);
         } else {
             alert("✅ New Item Added to Master List!");
-            closeModal(); // Modal band karega
-            await refreshMasterItems(); // Table ko refresh karega naye item ke sath
+            closeModal();
+            await refreshMasterItems();
         }
     }
 
-    // --- SELECTION LOGIC ---
     async function toggleTender(id, el) {
         if (selectedIDs.includes(id)) {
             if (activeCategory === id) activeCategory = null;
@@ -398,7 +382,6 @@
             const { data } = await _supabase.from('tender_item_quantities').select('*').eq('tender_id', id);
             tenderDataMap[id] = data || [];
 
-            // Tender ka work_type fetch karo (isi se niche item list filter hogi)
             if (!(id in tenderWorkTypeMap)) {
                 await fetchTenderWorkType(id);
             }
@@ -407,7 +390,6 @@
         renderTable();
     }
 
-    // Tender ID se uska work_type dhundo (pehle tenders table, warna work_on_hand table)
     async function fetchTenderWorkType(id) {
         try {
             let { data, error } = await _supabase.from('tenders').select('work_type').eq('tender_id', id).single();
@@ -424,15 +406,23 @@
 
     function refreshChipsUI() {
         const selector = document.getElementById('idSelector');
-        if(!selector) return;
+        if (!selector) return;
         const chips = selector.querySelectorAll('.chip');
+        
         chips.forEach(chip => {
             const id = chip.innerText;
             chip.className = 'chip';
+            
             if (selectedIDs.includes(id)) {
                 chip.classList.add('selected');
+                chip.style.opacity = "1";
+                chip.style.borderStyle = "solid";
                 if (id === activeCategory) chip.classList.add('active-category');
+            } else {
+                chip.style.opacity = "0.5";
+                chip.style.borderStyle = "dashed";
             }
+
             chip.onclick = () => {
                 if (selectedIDs.includes(id)) { 
                     activeCategory = id; 
@@ -445,10 +435,9 @@
         });
     }
 
-    // --- MODAL FUNCTIONS ---
     function closeModal() {
         const modal = document.getElementById('itemModal');
-        if(modal) modal.style.display = 'none';
+        if (modal) modal.style.display = 'none';
         document.getElementById('itemName').value = ''; 
         document.getElementById('itemUnit').value = '';
         document.getElementById('itemEstRate').value = ''; 
@@ -465,26 +454,30 @@
         
         if (activeCategory) {
             try {
-                const { data, error } = await _supabase.from('tenders').select('work_type').eq('tender_id', activeCategory).single();
-                if (!error && data && data.work_type) {
+                let { data, error } = await _supabase.from('tenders').select('work_type').eq('tender_id', activeCategory).single();
+                if (error || !data) {
+                    const { data: workData } = await _supabase.from('work_on_hand').select('work_type').eq('t_id', activeCategory).single();
+                    data = workData;
+                }
+                const wtVal = Array.isArray(data?.work_type) ? data.work_type[0] : data?.work_type;
+                if (wtVal) {
                     const workTypeDropdown = document.getElementById('itemWorkType');
                     let optionExists = false;
                     for (let i = 0; i < workTypeDropdown.options.length; i++) {
-                        if (workTypeDropdown.options[i].value === data.work_type) { optionExists = true; break; }
+                        if (workTypeDropdown.options[i].value === wtVal) { optionExists = true; break; }
                     }
                     if (!optionExists) {
                         const newOpt = document.createElement('option');
-                        newOpt.value = data.work_type; newOpt.innerText = data.work_type;
+                        newOpt.value = wtVal; newOpt.innerText = wtVal;
                         workTypeDropdown.appendChild(newOpt);
                     }
-                    workTypeDropdown.value = data.work_type;
+                    workTypeDropdown.value = wtVal;
                 }
             } catch (err) { console.error("Supabase fetch exception:", err); }
         }
         document.getElementById('itemModal').style.display = 'flex'; 
     }
 
-    // --- TABLE RENDERING & CALCULATION ---
     function renderTable() {
         if (selectedIDs.length === 0) {
             document.getElementById('tableBody').innerHTML = '<tr><td colspan="10" style="text-align:center; padding:80px; color: #94a3b8;">Select Tender IDs to start</td></tr>';
@@ -494,34 +487,36 @@
 
         let h1 = `<tr><th rowspan="2" class="sno-col">#</th><th rowspan="2" class="sticky-col">Item Description</th><th rowspan="2">Unit</th><th rowspan="2">Est Rate</th><th rowspan="2">Act Rate</th><th rowspan="2">Diff %</th>`;
         let h2 = `<tr>`;
-      // renderTable ke andar is section ko update karein
-selectedIDs.forEach(id => {
-    h1 += `
-        <th colspan="3" class="tender-header ${id === activeCategory ? 'active-category' : ''}">
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 5px;">
-                <span>Tender: ${id}</span>
-                <i class="fa fa-eye-slash" 
-                   style="cursor: pointer; color: #94a3b8; font-size: 13px;" 
-                   onclick="hideTender('${id}')" 
-                   title="Hide from table"></i>
-            </div>
-        </th>`;
-    h2 += `<th class="sub-header">Estimate</th><th class="sub-header">Qty</th><th class="sub-header">Actual</th>`;
-});
-        h1 += `</tr>`; h2 += `</tr>`;
+        selectedIDs.forEach(id => {
+            h1 += `
+                <th colspan="3" class="tender-header ${id === activeCategory ? 'active-category' : ''}">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 5px;">
+                        <span>Tender: ${id}</span>
+                        <i class="fa fa-eye-slash" 
+                           style="cursor: pointer; color: #94a3b8; font-size: 13px;" 
+                           onclick="hideTender('${id}')" 
+                           title="Hide from table"></i>
+                    </div>
+                </th>`;
+            h2 += `<th class="sub-header">Estimate</th><th class="sub-header">Qty</th><th class="sub-header">Actual</th>`;
+        });
+        h1 += `</tr>`;
+        h2 += `</tr>`;
         document.getElementById('tableHead').innerHTML = h1 + h2;
 
         let rows = '';
         tenderTotals = {}; 
 
-        // Sirf selected tender(s) ke work_type wale items hi niche dikhao
         const allowedWorkTypes = [...new Set(
-            selectedIDs.map(id => tenderWorkTypeMap[id]).filter(wt => wt)
+            selectedIDs.flatMap(id => normalizeWorkTypes(tenderWorkTypeMap[id]))
         )];
 
         const itemsToShow = allowedWorkTypes.length > 0
-            ? masterItems.filter(item => allowedWorkTypes.includes(item.work_type))
-            : masterItems; // agar kisi tender ka work_type nahi mila to fallback me sab dikhao
+            ? masterItems.filter(item => {
+                const itemWts = normalizeWorkTypes(item.work_type);
+                return itemWts.some(wt => allowedWorkTypes.includes(wt));
+            })
+            : masterItems;
 
         if (itemsToShow.length === 0) {
             document.getElementById('tableBody').innerHTML =
@@ -534,7 +529,7 @@ selectedIDs.forEach(id => {
         itemsToShow.forEach((item, idx) => {
             const estRate = item.estimate_rate || 0;
             const actRate = item.actual_cost_rate || 0;
-            let diffPct = estRate > 0 ? ((estRate - actRate) / estRate) * 100 : 0;
+            let diffPct = estRate > 0 ? ((actRate - estRate) / estRate) * 100 : 0;
 
             rows += `<tr>
                 <td class="sno-col">${idx + 1}</td>
@@ -586,45 +581,16 @@ selectedIDs.forEach(id => {
 
         document.getElementById('tableBody').innerHTML = rows + footerTotals + "</tr>" + footerAnalysis + "</tr>";
     }
-// 1. Table se temporary hatane ke liye
-function hideTender(id) {
-    // List se hata do taaki table render na ho
-    selectedIDs = selectedIDs.filter(item => item !== id);
-    
-    // Agar wahi active tha toh use badal do
-    if (activeCategory === id) {
-        activeCategory = selectedIDs.length > 0 ? selectedIDs[0] : null;
-    }
-    
-    refreshChipsUI(); // Top chips ka color change hoga
-    renderTable();    // Table refresh hogi (Hide effect)
-}
 
-// 2. Wapas laane ke liye (Unhide)
-// Ye kaam toggleTender pehle se kar raha hai, bas ensure karein 
-// ki refreshChipsUI() sahi se chale.
-function refreshChipsUI() {
-    const selector = document.getElementById('idSelector');
-    if(!selector) return;
-    const chips = selector.querySelectorAll('.chip');
-    
-    chips.forEach(chip => {
-        const id = chip.innerText;
-        chip.className = 'chip'; // Reset classes
-        
-        if (selectedIDs.includes(id)) {
-            // Jo tender table mein dikh rahe hain (Visible)
-            chip.classList.add('selected');
-            chip.style.opacity = "1";
-            if (id === activeCategory) chip.classList.add('active-category');
-        } else {
-            // Jo tender list mein hain par table se hide kiye hain (Hidden)
-            // Inka opacity kam kar dete hain taaki pata chale ki ye hidden hain
-            chip.style.opacity = "0.5";
-            chip.style.borderStyle = "dashed";
+    function hideTender(id) {
+        selectedIDs = selectedIDs.filter(item => item !== id);
+        if (activeCategory === id) {
+            activeCategory = selectedIDs.length > 0 ? selectedIDs[0] : null;
         }
-    });
-}
+        refreshChipsUI();
+        renderTable();
+    }
+
     function recalcTarget(id, est) {
         const m = parseFloat(document.getElementById(`m-in-${id}`).value) || 0;
         const actual = tenderTotals[id].act;
@@ -649,7 +615,6 @@ function refreshChipsUI() {
         renderTable(); 
     }
 
-    // --- SAVE ALL QUANTITIES & ANALYSIS ---
     async function saveAllChanges() {
         const qtyUpdates = []; 
         const summaryUpdates = [];
@@ -671,59 +636,6 @@ function refreshChipsUI() {
     }
 
     init();
-
-
-// Chip banane ke liye helper function
-function addTenderChip(id, name, container) {
-    const chip = document.createElement('div');
-    chip.className = 'chip';
-    chip.innerText = id;
-    chip.title = name || "No Work Name";
-    chip.onclick = () => toggleTender(id, chip);
-    container.appendChild(chip);
-}
-
-// --- MODAL FUNCTIONS (Updated to handle old tender data) ---
-async function checkPricingAndOpenModal() {
-    const pricingDropdown = document.getElementById('pricingDept');
-    const selectedPricingType = pricingDropdown ? pricingDropdown.value : '';
-    
-    if (!selectedPricingType || selectedPricingType === "Select Pricing Type") { 
-        alert("Please select work type pricing!"); 
-        return; 
-    }
-    
-    if (activeCategory) {
-        try {
-            // Pehle check karein tenders table mein
-            let { data, error } = await _supabase.from('tenders').select('work_type').eq('tender_id', activeCategory).single();
-            
-            // Agar wahan nahi mila, to work_on_hand mein check karein
-            if (error || !data) {
-                const { data: workData } = await _supabase.from('work_on_hand').select('work_type').eq('t_id', activeCategory).single();
-                data = workData;
-            }
-
-            if (data && data.work_type) {
-                const workTypeDropdown = document.getElementById('itemWorkType');
-                let optionExists = false;
-                for (let i = 0; i < workTypeDropdown.options.length; i++) {
-                    if (workTypeDropdown.options[i].value === data.work_type) { optionExists = true; break; }
-                }
-                if (!optionExists) {
-                    const newOpt = document.createElement('option');
-                    newOpt.value = data.work_type; newOpt.innerText = data.work_type;
-                    workTypeDropdown.appendChild(newOpt);
-                }
-                workTypeDropdown.value = data.work_type;
-            }
-        } catch (err) { console.error("Supabase fetch exception:", err); }
-    }
-    document.getElementById('itemModal').style.display = 'flex'; 
-}
 </script>
-
-
-
 </body>
 </html>
